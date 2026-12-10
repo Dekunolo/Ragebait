@@ -1,22 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Une méthode en cinq étapes pour faire une pause, comprendre ses émotions et répondre avec courage.">
+    <title>Les 5 N — Choisir sa juste mesure</title>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <header>
-      <nav></nav>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="brand" href="index.html" aria-label="Retour à l'accueil">
+          <span class="brand-mark">5N</span>
+          <span>Les 5 N</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+          <span class="sr-only">Ouvrir le menu</span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="noter.html">Noter</a>
+          <a href="nommer.html">Nommer</a>
+          <a href="neutraliser.html">Neutraliser</a>
+          <a href="naviguer.html">Naviguer</a>
+          <a href="nourrir.html">Nourrir</a>
+        </div>
+      </nav>
     </header>
 
-    <main>
-      <section>
-        <h1>Title</h1>
-        <p>Content</p>
+    <main id="accueil">
+      <section class="hero wheel-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Une pratique pour retrouver du choix</p>
+          <h1>Entre l’impulsion<br>et la parole, il y a <em>vous.</em></h1>
+          <p class="hero-intro">Un chemin simple en cinq étapes pour reconnaître ce qui monte, comprendre ce qui se joue et agir en accord avec vos valeurs.</p>
+        </div>
+
+        <div class="wheel-zone">
+          <p class="wheel-instruction" id="wheel-instruction">
+            <span class="mouse-icon" aria-hidden="true"></span>
+            Attrapez la roue et tournez-la
+          </p>
+
+          <div class="hero-orbit" id="wheel" role="slider" tabindex="0" aria-label="Roue des 5 N" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Aucune étape déployée">
+            <div class="orbit-ring ring-one"></div>
+            <div class="orbit-ring ring-two"></div>
+            <div class="orbit-center" id="wheel-center">
+              <span>Commencer</span>
+              <strong>Tournez pour découvrir</strong>
+            </div>
+
+            <button class="orbit-word word-one" type="button" data-step="0" data-page="noter.html" aria-label="Déployer Noter">
+              <span>01</span>Noter
+            </button>
+            <button class="orbit-word word-two" type="button" data-step="1" data-page="nommer.html" aria-label="Déployer Nommer">
+              <span>02</span>Nommer
+            </button>
+            <button class="orbit-word word-three" type="button" data-step="2" data-page="neutraliser.html" aria-label="Déployer Neutraliser">
+              <span>03</span>Neutraliser
+            </button>
+            <button class="orbit-word word-four" type="button" data-step="3" data-page="naviguer.html" aria-label="Déployer Naviguer">
+              <span>04</span>Naviguer
+            </button>
+            <button class="orbit-word word-five" type="button" data-step="4" data-page="nourrir.html" aria-label="Déployer Nourrir">
+              <span>05</span>Nourrir
+            </button>
+          </div>
+
+          <div class="deployed-card" id="deployed-card" aria-live="polite">
+            <p>Étape suivante</p>
+            <a id="deployed-link" href="noter.html">
+              <span id="deployed-name">Noter</span>
+              <strong aria-hidden="true">↗</strong>
+            </a>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer></footer>
+    <script src="script.js"></script>
   </body>
 </html>

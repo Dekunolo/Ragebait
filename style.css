@@ -54,6 +54,7 @@ select {
   --sage-dark: #7d8d66;
   --orange: #df7650;
   --line: rgba(23, 33, 27, 0.16);
+  --text-scale: 1;
 }
 
 html {
@@ -82,7 +83,7 @@ header {
   gap: 12px;
   color: var(--ink);
   font-family: system-ui, sans-serif;
-  font-size: 14px;
+  font-size: calc(var(--text-scale, 1) * (14px));
   font-weight: 700;
   text-decoration: none;
   letter-spacing: 0.08em;
@@ -97,7 +98,7 @@ header {
   border: 1px solid var(--ink);
   border-radius: 50%;
   font-family: Georgia, serif;
-  font-size: 14px;
+  font-size: calc(var(--text-scale, 1) * (14px));
   letter-spacing: -0.04em;
 }
 
@@ -111,7 +112,7 @@ header {
   position: relative;
   color: var(--ink);
   font-family: system-ui, sans-serif;
-  font-size: 12px;
+  font-size: calc(var(--text-scale, 1) * (12px));
   font-weight: 700;
   text-decoration: none;
   text-transform: uppercase;
@@ -147,15 +148,81 @@ header {
   color: var(--ink);
   cursor: pointer;
   font-family: system-ui, sans-serif;
-  font-size: 10px;
+  font-size: calc(var(--text-scale, 1) * (10px));
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .theme-icon {
-  font-size: 15px;
+  font-size: calc(var(--text-scale, 1) * (15px));
   line-height: 1;
+}
+
+.text-size-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.text-size-slider {
+  position: relative;
+  width: 68px;
+  height: 20px;
+}
+
+.text-size-slider::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--line);
+}
+
+.text-size-slider > span {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  height: 2px;
+  background: var(--orange);
+}
+
+.text-size-slider > span::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.text-charge-button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    rgba(223, 118, 80, 0.3) var(--charge-progress, 0%),
+    transparent var(--charge-progress, 0%)
+  );
+  color: var(--ink);
+  cursor: pointer;
+  font-family: system-ui, sans-serif;
+  font-size: calc(var(--text-scale, 1) * (20px));
+  line-height: 1;
+  touch-action: none;
+  user-select: none;
+}
+
+.text-charge-button.charging {
+  box-shadow: 0 0 0 4px rgba(223, 118, 80, 0.16);
 }
 
 .menu-toggle {
@@ -180,7 +247,7 @@ header {
   gap: 12px;
   margin: 0 0 28px;
   font-family: system-ui, sans-serif;
-  font-size: 12px;
+  font-size: calc(var(--text-scale, 1) * (12px));
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -195,7 +262,7 @@ header {
 .hero h1 {
   max-width: 740px;
   margin: 0;
-  font-size: clamp(58px, 7vw, 104px);
+  font-size: calc(var(--text-scale, 1) * (clamp(58px, 7vw, 104px)));
   line-height: 0.92;
   letter-spacing: -0.065em;
   font-weight: 500;
@@ -211,7 +278,7 @@ header {
   margin: 32px 0;
   color: #485147;
   font-family: system-ui, sans-serif;
-  font-size: 17px;
+  font-size: calc(var(--text-scale, 1) * (17px));
   line-height: 1.75;
 }
 
@@ -224,7 +291,7 @@ header {
   border-radius: 999px;
   color: var(--ink);
   font-family: system-ui, sans-serif;
-  font-size: 12px;
+  font-size: calc(var(--text-scale, 1) * (12px));
   font-weight: 800;
   text-decoration: none;
   text-transform: uppercase;
@@ -240,7 +307,7 @@ header {
   border-radius: 50%;
   background: var(--ink);
   color: white;
-  font-size: 15px;
+  font-size: calc(var(--text-scale, 1) * (15px));
 }
 
 .primary-button:hover {
@@ -290,14 +357,14 @@ header {
 
 .orbit-center span {
   font-family: system-ui, sans-serif;
-  font-size: 9px;
+  font-size: calc(var(--text-scale, 1) * (9px));
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
 
 .orbit-center strong {
   max-width: 110px;
-  font-size: 20px;
+  font-size: calc(var(--text-scale, 1) * (20px));
   line-height: 1.05;
   font-weight: 500;
 }
@@ -312,7 +379,7 @@ header {
   border-radius: 50%;
   background: var(--sage);
   font-family: system-ui, sans-serif;
-  font-size: 11px;
+  font-size: calc(var(--text-scale, 1) * (11px));
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -398,7 +465,7 @@ header {
   display: block;
   position: absolute;
   top: 10px;
-  font-size: 8px;
+  font-size: calc(var(--text-scale, 1) * (8px));
   opacity: 0.7;
 }
 
@@ -411,7 +478,7 @@ header {
   gap: 10px;
   margin: 0;
   font-family: system-ui, sans-serif;
-  font-size: 10px;
+  font-size: calc(var(--text-scale, 1) * (10px));
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -471,7 +538,7 @@ header {
   margin: 0 0 8px;
   color: var(--sage-dark);
   font-family: system-ui, sans-serif;
-  font-size: 9px;
+  font-size: calc(var(--text-scale, 1) * (9px));
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -482,7 +549,7 @@ header {
   align-items: center;
   justify-content: space-between;
   color: var(--ink);
-  font-size: 24px;
+  font-size: calc(var(--text-scale, 1) * (24px));
   text-decoration: none;
 }
 
@@ -495,7 +562,7 @@ header {
   background: var(--ink);
   color: var(--cream);
   font-family: system-ui, sans-serif;
-  font-size: 16px;
+  font-size: calc(var(--text-scale, 1) * (16px));
 }
 
 .steps {
@@ -530,7 +597,7 @@ header {
   gap: 12px;
   color: var(--ink);
   font-family: system-ui, sans-serif;
-  font-size: 11px;
+  font-size: calc(var(--text-scale, 1) * (11px));
   font-weight: 800;
   text-decoration: none;
   text-transform: uppercase;
@@ -549,7 +616,7 @@ header {
   align-self: start;
   color: var(--orange);
   font-family: system-ui, sans-serif;
-  font-size: 13px;
+  font-size: calc(var(--text-scale, 1) * (13px));
   font-weight: 800;
   letter-spacing: 0.1em;
 }
@@ -558,7 +625,7 @@ header {
   margin: 0 0 10px;
   color: var(--sage-dark);
   font-family: system-ui, sans-serif;
-  font-size: 11px;
+  font-size: calc(var(--text-scale, 1) * (11px));
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -566,7 +633,7 @@ header {
 
 .step-heading h2 {
   margin: 0;
-  font-size: clamp(42px, 5vw, 70px);
+  font-size: calc(var(--text-scale, 1) * (clamp(42px, 5vw, 70px)));
   line-height: 0.95;
   font-weight: 500;
   letter-spacing: -0.05em;
@@ -575,7 +642,7 @@ header {
 .step-description {
   margin: 0;
   font-family: system-ui, sans-serif;
-  font-size: 15px;
+  font-size: calc(var(--text-scale, 1) * (15px));
   line-height: 1.75;
   color: #4b554d;
 }
@@ -594,7 +661,7 @@ header {
   margin-bottom: 14px;
   color: var(--orange);
   font-family: system-ui, sans-serif;
-  font-size: 10px;
+  font-size: calc(var(--text-scale, 1) * (10px));
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -602,7 +669,7 @@ header {
 
 .question p {
   margin: 0;
-  font-size: 18px;
+  font-size: calc(var(--text-scale, 1) * (18px));
   line-height: 1.45;
 }
 
@@ -622,7 +689,7 @@ header {
   margin: 0 0 18px;
   color: var(--sage);
   font-family: system-ui, sans-serif;
-  font-size: 11px;
+  font-size: calc(var(--text-scale, 1) * (11px));
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -631,7 +698,7 @@ header {
 .closing h2 {
   margin: 0;
   max-width: 950px;
-  font-size: clamp(42px, 6vw, 78px);
+  font-size: calc(var(--text-scale, 1) * (clamp(42px, 6vw, 78px)));
   line-height: 1.02;
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -649,7 +716,7 @@ footer {
 
 footer p {
   font-family: system-ui, sans-serif;
-  font-size: 11px;
+  font-size: calc(var(--text-scale, 1) * (11px));
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -691,7 +758,7 @@ footer p {
   margin-top: 18px;
   color: var(--orange);
   font-family: system-ui, sans-serif;
-  font-size: 13px;
+  font-size: calc(var(--text-scale, 1) * (13px));
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -700,7 +767,7 @@ footer p {
   margin: 0 0 12px;
   color: var(--sage-dark);
   font-family: system-ui, sans-serif;
-  font-size: 11px;
+  font-size: calc(var(--text-scale, 1) * (11px));
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -708,7 +775,7 @@ footer p {
 
 .detail-title h1 {
   margin: 0;
-  font-size: clamp(72px, 10vw, 150px);
+  font-size: calc(var(--text-scale, 1) * (clamp(72px, 10vw, 150px)));
   line-height: 0.82;
   font-weight: 400;
   letter-spacing: -0.07em;
@@ -719,7 +786,7 @@ footer p {
   border-left: 1px solid var(--line);
   color: #4b554d;
   font-family: system-ui, sans-serif;
-  font-size: 18px;
+  font-size: calc(var(--text-scale, 1) * (18px));
   line-height: 1.65;
 }
 
@@ -739,7 +806,7 @@ footer p {
 .detail-section-label {
   color: var(--orange);
   font-family: system-ui, sans-serif;
-  font-size: 11px;
+  font-size: calc(var(--text-scale, 1) * (11px));
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -748,7 +815,7 @@ footer p {
 .detail-question {
   max-width: 850px;
   margin: 0;
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: calc(var(--text-scale, 1) * (clamp(36px, 5vw, 64px)));
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
@@ -773,13 +840,13 @@ footer p {
   margin-bottom: 50px;
   color: var(--orange);
   font-family: system-ui, sans-serif;
-  font-size: 11px;
+  font-size: calc(var(--text-scale, 1) * (11px));
   font-weight: 800;
 }
 
 .practice-grid h2 {
   margin: 0 0 12px;
-  font-size: 28px;
+  font-size: calc(var(--text-scale, 1) * (28px));
   font-weight: 500;
 }
 
@@ -787,7 +854,7 @@ footer p {
   margin: 0;
   color: #4b554d;
   font-family: system-ui, sans-serif;
-  font-size: 15px;
+  font-size: calc(var(--text-scale, 1) * (15px));
   line-height: 1.7;
 }
 
@@ -818,14 +885,14 @@ footer p {
   margin-bottom: 8px;
   color: var(--sage-dark);
   font-family: system-ui, sans-serif;
-  font-size: 10px;
+  font-size: calc(var(--text-scale, 1) * (10px));
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
 
 .detail-nav strong {
-  font-size: 34px;
+  font-size: calc(var(--text-scale, 1) * (34px));
   font-weight: 400;
 }
 
@@ -885,6 +952,16 @@ footer p {
   .theme-label {
     display: none;
   }
+  .text-size-control {
+    gap: 4px;
+  }
+  .text-size-slider {
+    width: 44px;
+  }
+  .text-charge-button {
+    width: 36px;
+    height: 36px;
+  }
   .nav-links {
     position: fixed;
     inset: 0;
@@ -899,7 +976,7 @@ footer p {
   }
   .nav-links a {
     font-family: Georgia, serif;
-    font-size: 38px;
+    font-size: calc(var(--text-scale, 1) * (38px));
     font-weight: 400;
     text-transform: none;
   }
@@ -910,10 +987,10 @@ footer p {
     padding-bottom: 40px;
   }
   .hero h1 {
-    font-size: clamp(52px, 15vw, 78px);
+    font-size: calc(var(--text-scale, 1) * (clamp(52px, 15vw, 78px)));
   }
   .hero-intro {
-    font-size: 15px;
+    font-size: calc(var(--text-scale, 1) * (15px));
   }
   .hero-orbit {
     width: min(430px, 92vw);
@@ -934,7 +1011,7 @@ footer p {
   .orbit-word {
     width: 72px;
     height: 72px;
-    font-size: 9px;
+    font-size: calc(var(--text-scale, 1) * (9px));
   }
   .step-card {
     grid-template-columns: 42px 1fr;
@@ -963,20 +1040,20 @@ footer p {
     padding-bottom: 60px;
   }
   .detail-title h1 {
-    font-size: clamp(62px, 20vw, 100px);
+    font-size: calc(var(--text-scale, 1) * (clamp(62px, 20vw, 100px)));
   }
   .detail-intro {
     grid-column: 2;
     padding-left: 0;
     border-left: 0;
-    font-size: 16px;
+    font-size: calc(var(--text-scale, 1) * (16px));
   }
   .detail-section {
     grid-template-columns: 50px 1fr;
     gap: 20px;
   }
   .detail-question {
-    font-size: 34px;
+    font-size: calc(var(--text-scale, 1) * (34px));
   }
   .practice-grid {
     grid-template-columns: 1fr;
@@ -991,7 +1068,7 @@ footer p {
     min-height: 120px;
   }
   .detail-nav strong {
-    font-size: 26px;
+    font-size: calc(var(--text-scale, 1) * (26px));
   }
   footer {
     align-items: flex-start;

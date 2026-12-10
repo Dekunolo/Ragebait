@@ -24,6 +24,121 @@ if (mainNav) {
   themeToggle.innerHTML = '<span class="theme-icon" aria-hidden="true"></span><span class="theme-label"></span>';
   mainNav.insertBefore(themeToggle, navLinks);
 
+  const textSizeControl = document.createElement("div");
+  textSizeControl.className = "text-size-control";
+  textSizeControl.innerHTML = `
+    <div class="text-size-slider" role="meter" aria-label="Taille du texte" aria-valuemin="80" aria-valuemax="130" aria-valuenow="100" aria-valuetext="Taille normale">
+      <span></span>
+    </div>
+    <button class="text-charge-button" type="button"></button>
+  `;
+  mainNav.insertBefore(textSizeControl, navLinks);
+
+  const textSizeSlider = textSizeControl.querySelector(".text-size-slider");
+  const textSizeFill = textSizeSlider.querySelector("span");
+  const chargeButton = textSizeControl.querySelector(".text-charge-button");
+  const minTextSize = 70;
+  const maxTextSize = 130;
+  const defaultTextSize = 100;
+  const maxChargeDuration = 2500;
+  let textSize = Number(localStorage.getItem("5n-text-size"));
+  let nextTextSizeDirection = localStorage.getItem("5n-text-size-direction");
+  let chargeStartedAt = 0;
+  let chargeFrame = 0;
+  let isCharging = false;
+
+  if (!Number.isFinite(textSize) || textSize < minTextSize || textSize > maxTextSize) {
+    textSize = defaultTextSize;
+  }
+  if (nextTextSizeDirection !== "smaller" && nextTextSizeDirection !== "larger") {
+    nextTextSizeDirection = "smaller";
+  }
+
+  const updateTextSize = () => {
+    document.documentElement.style.setProperty("--text-scale", String(textSize / 100));
+    localStorage.setItem("5n-text-size", String(textSize));
+
+    const position = ((textSize - minTextSize) / (maxTextSize - minTextSize)) * 100;
+    textSizeSlider.setAttribute("aria-valuenow", String(Math.round(textSize)));
+    textSizeSlider.setAttribute("aria-valuetext", textSize < 99
+      ? "Texte plus petit"
+      : textSize > 101 ? "Texte plus grand" : "Taille normale");
+    textSizeFill.style.width = `${position}%`;
+  };
+
+  const updateChargeButton = () => {
+    const directionLabel = nextTextSizeDirection === "smaller" ? "réduire" : "agrandir";
+    chargeButton.textContent = nextTextSizeDirection === "smaller" ? "−" : "+";
+    chargeButton.setAttribute("aria-label", isCharging
+      ? `Charge en cours. Relâcher pour ${directionLabel} le texte`
+      : `Maintenir pour ${directionLabel} le texte`);
+    chargeButton.title = isCharging
+      ? `Relâcher pour ${directionLabel} le texte`
+      : `Maintenir pour ${directionLabel} le texte`;
+  };
+
+  const updateChargeProgress = (now) => {
+    if (!isCharging) return;
+    const progress = Math.min((now - chargeStartedAt) / maxChargeDuration, 1);
+    chargeButton.style.setProperty("--charge-progress", `${progress * 100}%`);
+    if (progress < 1) chargeFrame = requestAnimationFrame(updateChargeProgress);
+  };
+
+  const startCharging = (pointerEvent) => {
+    if (isCharging) return;
+    if (pointerEvent && pointerEvent.button !== 0) return;
+    pointerEvent?.preventDefault();
+    isCharging = true;
+    chargeStartedAt = performance.now();
+    chargeButton.classList.add("charging");
+    updateChargeButton();
+    chargeFrame = requestAnimationFrame(updateChargeProgress);
+  };
+
+  const stopCharging = (cancelled = false) => {
+    if (!isCharging) return;
+    isCharging = false;
+    cancelAnimationFrame(chargeFrame);
+    chargeButton.classList.remove("charging");
+    chargeButton.style.setProperty("--charge-progress", "0%");
+
+    const duration = performance.now() - chargeStartedAt;
+    if (!cancelled && duration >= 150) {
+      const amount = Math.min(duration / maxChargeDuration, 1) * 30;
+      textSize = Math.max(minTextSize, Math.min(maxTextSize,
+        defaultTextSize + (nextTextSizeDirection === "larger" ? amount : -amount)));
+      nextTextSizeDirection = nextTextSizeDirection === "smaller" ? "larger" : "smaller";
+      localStorage.setItem("5n-text-size-direction", nextTextSizeDirection);
+      updateTextSize();
+    }
+
+    updateChargeButton();
+  };
+
+  updateTextSize();
+  updateChargeButton();
+
+  chargeButton.addEventListener("pointerdown", (event) => {
+    startCharging(event);
+    if (isCharging) chargeButton.setPointerCapture(event.pointerId);
+  });
+  chargeButton.addEventListener("pointerup", () => stopCharging());
+  chargeButton.addEventListener("pointercancel", () => stopCharging(true));
+  chargeButton.addEventListener("lostpointercapture", () => stopCharging(true));
+  chargeButton.addEventListener("keydown", (event) => {
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      startCharging();
+    }
+  });
+  chargeButton.addEventListener("keyup", (event) => {
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      stopCharging();
+    }
+  });
+  chargeButton.addEventListener("blur", () => stopCharging(true));
+
   const isFlashlightOn = localStorage.getItem("5n-flashlight") === "on";
 
   const updateTheme = (enabled) => {
@@ -79,13 +194,13 @@ if (wheel) {
 
   const deploy = (count) => {
     steps.forEach((step, index) => {
-      step.classList.toggle("deployed", index < count);
+      step.classList.toggle("deployed", index === count - 1);
     });
     wheel.dataset.resistance = String(count);
 
     wheel.setAttribute("aria-valuenow", String(count));
     wheel.setAttribute("aria-valuetext", count
-      ? `${count} étape${count > 1 ? "s" : ""} déployée${count > 1 ? "s" : ""} : ${names[count - 1]}`
+      ? `Étape ${String(count).padStart(2, "0")} sur ${names.length} : ${names[count - 1]}`
       : "Aucune étape déployée");
 
     if (count > 0) {
@@ -98,16 +213,11 @@ if (wheel) {
 
     if (count === 0) {
       card.classList.remove("visible");
-    } else if (count < names.length) {
-      cardName.textContent = names[count];
-      cardLink.href = links[count];
-      card.classList.add("visible");
-      card.firstElementChild.textContent = "Étape suivante";
     } else {
-      cardName.textContent = "Vous avez parcouru les 5 N";
-      cardLink.href = "nourrir.html";
-      card.firstElementChild.textContent = "Dernière étape";
+      cardName.textContent = names[count - 1];
+      cardLink.href = links[count - 1];
       card.classList.add("visible");
+      card.firstElementChild.textContent = "Ouvrir cette étape";
     }
   };
 
@@ -185,7 +295,7 @@ if (wheel) {
   steps.forEach((step) => {
     step.addEventListener("click", () => {
       const stepIndex = Number(step.dataset.step);
-      if (stepIndex < checkpoint) {
+      if (stepIndex === checkpoint - 1) {
         window.location.href = step.dataset.page;
       }
     });

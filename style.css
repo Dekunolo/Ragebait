@@ -17,6 +17,20 @@ body {
   background: #f4f1e8;
 }
 
+body.flashlight-mode::after {
+  content: "";
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 200px at var(--flashlight-x, 50vw) var(--flashlight-y, 50vh),
+    transparent 0,
+    rgb(0, 0, 0) 110px,
+    rgb(0, 0, 0) 220px
+  );
+}
+
 img,
 picture,
 video,
@@ -118,6 +132,30 @@ header {
 
 .nav-links a:hover::after {
   transform: scaleX(1);
+}
+
+.theme-toggle {
+  position: relative;
+  z-index: 23;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.theme-icon {
+  font-size: 15px;
+  line-height: 1;
 }
 
 .menu-toggle {
@@ -836,6 +874,16 @@ footer p {
     width: 100%;
     height: 1px;
     background: var(--ink);
+  }
+  .theme-toggle {
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .theme-label {
+    display: none;
   }
   .nav-links {
     position: fixed;

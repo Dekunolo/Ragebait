@@ -15,6 +15,47 @@ if (menuToggle && navLinks) {
   });
 }
 
+const mainNav = document.querySelector(".nav");
+
+if (mainNav) {
+  const themeToggle = document.createElement("button");
+  themeToggle.className = "theme-toggle";
+  themeToggle.type = "button";
+  themeToggle.innerHTML = '<span class="theme-icon" aria-hidden="true"></span><span class="theme-label"></span>';
+  mainNav.insertBefore(themeToggle, navLinks);
+
+  const isFlashlightOn = localStorage.getItem("5n-flashlight") === "on";
+
+  const updateTheme = (enabled) => {
+    document.body.classList.toggle("flashlight-mode", enabled);
+    themeToggle.setAttribute("aria-pressed", String(enabled));
+    themeToggle.setAttribute("aria-label", enabled
+      ? "Désactiver le mode sombre et revenir au mode clair"
+      : "Activer le mode sombre");
+    themeToggle.title = enabled ? "Revenir au mode clair" : "Activer le mode sombre";
+    themeToggle.querySelector(".theme-icon").textContent = enabled ? "☼" : "☾";
+    themeToggle.querySelector(".theme-label").textContent = enabled ? "Mode clair" : "mode sombre";
+    localStorage.setItem("5n-flashlight", enabled ? "on" : "off");
+  };
+
+  updateTheme(isFlashlightOn);
+
+  themeToggle.addEventListener("click", (event) => {
+    if (event.clientX || event.clientY) {
+      document.documentElement.style.setProperty("--flashlight-x", `${event.clientX}px`);
+      document.documentElement.style.setProperty("--flashlight-y", `${event.clientY}px`);
+    }
+
+    updateTheme(!document.body.classList.contains("flashlight-mode"));
+  });
+
+  document.addEventListener("pointermove", (event) => {
+    if (!document.body.classList.contains("flashlight-mode")) return;
+    document.documentElement.style.setProperty("--flashlight-x", `${event.clientX}px`);
+    document.documentElement.style.setProperty("--flashlight-y", `${event.clientY}px`);
+  });
+}
+
 const wheel = document.querySelector("#wheel");
 
 if (wheel) {

@@ -1,3 +1,48 @@
+// Le visionnage terminé est mémorisé pour conserver l’accès entre les pages.
+const sectionUnlockKey = "5n-sections-unlocked";
+let sectionsUnlocked = localStorage.getItem(sectionUnlockKey) === "true";
+const mainNav = document.querySelector(".nav");
+let sectionGate;
+
+const updateSectionsAccess = () => {
+  document.body.classList.toggle("sections-locked", !sectionsUnlocked);
+  if (sectionGate) sectionGate.hidden = sectionsUnlocked;
+
+  const videoStatus = document.querySelector("#video-status");
+  if (videoStatus && sectionsUnlocked) {
+    videoStatus.textContent = "Les sections sont débloquées.";
+  }
+};
+
+if (mainNav) {
+  sectionGate = document.createElement("aside");
+  sectionGate.className = "section-gate";
+  sectionGate.setAttribute("aria-label", "Débloquer les sections");
+  sectionGate.innerHTML = `
+    <p class="section-gate-label">Accès aux 5 étapes</p>
+    <p>Regardez la vidéo du pied de page jusqu’au bout pour débloquer les sections.</p>
+    <a class="section-gate-watch" href="index.html#video">Regarder la vidéo</a>
+    <a class="section-gate-wheel" href="index.html#accueil">Non, je préfère tourner ma roue</a>
+  `;
+  mainNav.append(sectionGate);
+}
+
+updateSectionsAccess();
+
+// Empêche les liens directs vers les étapes tant que la vidéo n’est pas terminée.
+document.addEventListener("click", (event) => {
+  if (sectionsUnlocked || !(event.target instanceof Element)) return;
+
+  const link = event.target.closest("a[href]");
+  if (!link || !/^(noter|nommer|neutraliser|naviguer|nourrir)\.html(?:$|[#?])/i.test(link.getAttribute("href"))) {
+    return;
+  }
+
+  event.preventDefault();
+  if (sectionGate) sectionGate.hidden = false;
+}, true);
+
+// Ouvre et referme le menu de navigation mobile.
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
@@ -9,15 +54,15 @@ if (menuToggle && navLinks) {
 
   navLinks.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
+      // Referme le menu après la sélection d’une rubrique.
       navLinks.classList.remove("open");
       menuToggle.setAttribute("aria-expanded", "false");
     });
   });
 }
 
-const mainNav = document.querySelector(".nav");
-
 if (mainNav) {
+  // Ajoute les réglages de thème et de taille de texte partagés par les pages.
   const themeToggle = document.createElement("button");
   themeToggle.className = "theme-toggle";
   themeToggle.type = "button";
@@ -34,6 +79,7 @@ if (mainNav) {
   `;
   mainNav.insertBefore(textSizeControl, navLinks);
 
+  // Valeurs et état du réglage par maintien du bouton.
   const textSizeSlider = textSizeControl.querySelector(".text-size-slider");
   const textSizeFill = textSizeSlider.querySelector("span");
   const chargeButton = textSizeControl.querySelector(".text-charge-button");
@@ -54,6 +100,7 @@ if (mainNav) {
     nextTextSizeDirection = "smaller";
   }
 
+  // Applique la taille choisie et met à jour son indicateur accessible.
   const updateTextSize = () => {
     document.documentElement.style.setProperty("--text-scale", String(textSize / 100));
     localStorage.setItem("5n-text-size", String(textSize));
@@ -77,6 +124,7 @@ if (mainNav) {
       : `Maintenir pour ${directionLabel} le texte`;
   };
 
+  // Anime la progression tant que le bouton reste maintenu.
   const updateChargeProgress = (now) => {
     if (!isCharging) return;
     const progress = Math.min((now - chargeStartedAt) / maxChargeDuration, 1);
@@ -84,6 +132,7 @@ if (mainNav) {
     if (progress < 1) chargeFrame = requestAnimationFrame(updateChargeProgress);
   };
 
+  // Démarre puis termine l’ajustement, à la souris ou au clavier.
   const startCharging = (pointerEvent) => {
     if (isCharging) return;
     if (pointerEvent && pointerEvent.button !== 0) return;
@@ -139,6 +188,7 @@ if (mainNav) {
   });
   chargeButton.addEventListener("blur", () => stopCharging(true));
 
+  // Restaure et met à jour le thème clair/sombre avec effet de lampe torche.
   const isFlashlightOn = localStorage.getItem("5n-flashlight") === "on";
 
   const updateTheme = (enabled) => {
@@ -171,9 +221,11 @@ if (mainNav) {
   });
 }
 
+// Roue de la page d’accueil : rotation, étapes déployées et navigation.
 const wheel = document.querySelector("#wheel");
 
 if (wheel) {
+  // État de rotation et éléments de la roue utilisés pour chaque étape.
   const names = ["Noter", "Nommer", "Neutraliser", "Naviguer", "Nourrir"];
   const links = ["noter.html", "nommer.html", "neutraliser.html", "naviguer.html", "nourrir.html"];
   const steps = Array.from(wheel.querySelectorAll(".orbit-word"));
@@ -192,6 +244,7 @@ if (wheel) {
     wheel.style.transform = `rotate(${rotation}deg)`;
   };
 
+  // Met à jour l’étape active, son texte et le lien vers sa page.
   const deploy = (count) => {
     steps.forEach((step, index) => {
       step.classList.toggle("deployed", index === count - 1);
@@ -221,6 +274,7 @@ if (wheel) {
     }
   };
 
+  // Calcule l’angle du pointeur autour du centre de la roue.
   const getPointerAngle = (event) => {
     const rect = wheel.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
@@ -228,6 +282,7 @@ if (wheel) {
     return Math.atan2(event.clientY - centerY, event.clientX - centerX) * 180 / Math.PI;
   };
 
+  // Rotation à la souris ou au doigt, avec une résistance croissante.
   wheel.addEventListener("pointerdown", (event) => {
     if (checkpoint >= names.length) return;
     dragging = true;
@@ -277,6 +332,7 @@ if (wheel) {
   wheel.addEventListener("pointerup", releaseWheel);
   wheel.addEventListener("pointercancel", releaseWheel);
 
+  // Les flèches permettent aussi de parcourir la roue au clavier.
   wheel.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight" && checkpoint < names.length) {
       event.preventDefault();
@@ -292,14 +348,52 @@ if (wheel) {
     }
   });
 
+  // Ouvre l’étape sélectionnée seulement si le visionnage est terminé.
   steps.forEach((step) => {
     step.addEventListener("click", () => {
       const stepIndex = Number(step.dataset.step);
       if (stepIndex === checkpoint - 1) {
-        window.location.href = step.dataset.page;
+        if (sectionsUnlocked) {
+          window.location.href = step.dataset.page;
+        } else if (sectionGate) {
+          sectionGate.hidden = false;
+        }
       }
     });
   });
 
   deploy(0);
+}
+
+// Le lecteur YouTube débloque les étapes lorsque son état passe à « terminé ».
+const videoContainer = document.querySelector("#footer-video-player");
+const videoStatus = document.querySelector("#video-status");
+
+if (videoContainer) {
+  window.onYouTubeIframeAPIReady = () => {
+    new window.YT.Player(videoContainer.querySelector("#footer-video-frame"), {
+      videoId: videoContainer.dataset.videoId,
+      playerVars: { playsinline: 1, rel: 0, start: 475 },
+      events: {
+        onStateChange: (event) => {
+          if (event.data === window.YT.PlayerState.ENDED) {
+            sectionsUnlocked = true;
+            localStorage.setItem(sectionUnlockKey, "true");
+            updateSectionsAccess();
+          }
+        },
+        onError: () => {
+          videoStatus.textContent = "La vidéo n’a pas pu être chargée. Vérifiez votre connexion, puis actualisez la page.";
+        }
+      }
+    });
+  };
+
+  const playerApi = document.createElement("script");
+  playerApi.src = "https://www.youtube.com/iframe_api";
+  playerApi.async = true;
+  playerApi.onerror = () => {
+    videoStatus.textContent = "La vidéo n’a pas pu être chargée. Vérifiez votre connexion, puis actualisez la page.";
+  };
+  document.head.append(playerApi);
 }

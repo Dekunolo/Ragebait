@@ -1,3 +1,5 @@
+/* Styles de base, thème et variables partagées */
+/* Réinitialisation des dimensions et marges du navigateur */
 *,
 *::before,
 *::after {
@@ -17,6 +19,7 @@ body {
   background: #f4f1e8;
 }
 
+/* Effet de lampe torche activé depuis le bouton de thème */
 body.flashlight-mode::after {
   content: "";
   position: fixed;
@@ -31,6 +34,7 @@ body.flashlight-mode::after {
   );
 }
 
+/* Médias qui s’adaptent à la largeur de leur conteneur */
 img,
 picture,
 video,
@@ -40,6 +44,7 @@ svg {
   max-width: 100%;
 }
 
+/* Les contrôles de formulaire reprennent la typographie du site */
 button,
 input,
 textarea,
@@ -47,6 +52,7 @@ select {
   font: inherit;
 }
 
+/* Palette et échelle de texte partagées par tous les composants */
 :root {
   --ink: #17211b;
   --cream: #f4f1e8;
@@ -61,6 +67,7 @@ html {
   scroll-behavior: smooth;
 }
 
+/* En-tête, navigation et contrôles d’affichage */
 header {
   position: absolute;
   z-index: 20;
@@ -69,6 +76,7 @@ header {
 }
 
 .nav {
+  position: relative;
   width: min(1180px, calc(100% - 48px));
   height: 88px;
   margin: 0 auto;
@@ -77,6 +85,7 @@ header {
   justify-content: space-between;
 }
 
+/* Nom et symbole de marque */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -102,6 +111,7 @@ header {
   letter-spacing: -0.04em;
 }
 
+/* Liens de navigation et soulignement au survol */
 .nav-links {
   display: flex;
   align-items: center;
@@ -135,6 +145,59 @@ header {
   transform: scaleX(1);
 }
 
+/* Fenêtre qui indique comment débloquer les étapes */
+.section-gate {
+  position: absolute;
+  top: calc(100% - 8px);
+  right: 0;
+  z-index: 30;
+  width: min(340px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 0 12px 32px rgba(23, 33, 27, 0.18);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+
+.section-gate[hidden] {
+  display: none;
+}
+
+.section-gate p {
+  margin: 0 0 12px;
+  font-size: calc(var(--text-scale, 1) * (13px));
+}
+
+.section-gate .section-gate-label {
+  color: var(--sage-dark);
+  font-size: calc(var(--text-scale, 1) * (10px));
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.section-gate a {
+  display: block;
+  color: var(--ink);
+  font-size: calc(var(--text-scale, 1) * (12px));
+  font-weight: 700;
+}
+
+.section-gate .section-gate-watch {
+  margin: 16px 0 12px;
+  padding: 11px 14px;
+  background: var(--ink);
+  color: var(--cream);
+  text-align: center;
+  text-decoration: none;
+}
+
+.section-gate-wheel {
+  text-align: center;
+}
+
+/* Bouton de bascule entre les thèmes clair et sombre */
 .theme-toggle {
   position: relative;
   z-index: 23;
@@ -159,6 +222,7 @@ header {
   line-height: 1;
 }
 
+/* Curseur et bouton pour ajuster progressivement la taille du texte */
 .text-size-control {
   display: inline-flex;
   align-items: center;
@@ -225,10 +289,12 @@ header {
   box-shadow: 0 0 0 4px rgba(223, 118, 80, 0.16);
 }
 
+/* Bouton qui ouvre le menu sur petit écran */
 .menu-toggle {
   display: none;
 }
 
+/* Accueil : introduction et roue interactive */
 .hero {
   min-height: 760px;
   padding: 150px max(24px, calc((100vw - 1180px) / 2)) 70px;
@@ -241,6 +307,7 @@ header {
     var(--cream);
 }
 
+/* Surtitre, titre principal et texte d’introduction */
 .eyebrow {
   display: flex;
   align-items: center;
@@ -282,6 +349,7 @@ header {
   line-height: 1.75;
 }
 
+/* Bouton d’action de la section d’accueil */
 .primary-button {
   display: inline-flex;
   align-items: center;
@@ -321,6 +389,7 @@ header {
   color: var(--ink);
 }
 
+/* Cercle de la roue et éléments positionnés autour de son centre */
 .hero-orbit {
   position: relative;
   width: min(500px, 40vw);
@@ -341,6 +410,7 @@ header {
   transition: transform 700ms cubic-bezier(.2,.8,.2,1);
 }
 
+/* Libellé central et cinq étapes de la roue */
 .orbit-center {
   position: absolute;
   inset: 33%;
@@ -386,12 +456,14 @@ header {
   box-shadow: 0 12px 30px rgba(23, 33, 27, 0.08);
 }
 
+/* Position et couleur de chaque étape autour de la roue */
 .word-one { top: 2%; left: 42%; }
 .word-two { top: 28%; right: -2%; background: #dba58e; }
 .word-three { right: 5%; bottom: 4%; background: #a9b69a; }
 .word-four { bottom: 4%; left: 5%; background: #d5cfaf; }
 .word-five { top: 28%; left: -2%; background: #c7d19d; }
 
+/* Disposition de l’accueil autour de la roue interactive */
 .wheel-hero {
   grid-template-columns: 0.9fr 1.1fr;
   min-height: calc(100vh - 88px);
@@ -421,6 +493,7 @@ header {
   transition: none;
 }
 
+/* Retours visuels pendant la rotation et le déploiement des étapes */
 .hero-orbit[data-resistance="1"] .ring-one {
   border-width: 2px;
   box-shadow: 0 0 0 8px rgba(23, 33, 27, 0.025);
@@ -469,6 +542,7 @@ header {
   opacity: 0.7;
 }
 
+/* Consigne de rotation et petite animation de la souris */
 .wheel-instruction {
   position: absolute;
   z-index: 5;
@@ -513,6 +587,7 @@ header {
   50% { transform: translateY(5px); }
 }
 
+/* Carte qui propose d’ouvrir l’étape actuellement sélectionnée */
 .deployed-card {
   position: absolute;
   z-index: 8;
@@ -565,11 +640,13 @@ header {
   font-size: calc(var(--text-scale, 1) * (16px));
 }
 
+/* Liste des étapes présentées sur la page d’accueil */
 .steps {
   border-top: 1px solid var(--line);
   background: #eeeadf;
 }
 
+/* Cartes des étapes et section de clôture */
 .step-card {
   min-height: 380px;
   display: grid;
@@ -589,6 +666,7 @@ header {
   position: relative;
 }
 
+/* Liens et numéros associés aux cartes des étapes */
 .card-link {
   position: absolute;
   right: max(24px, calc((100vw - 1180px) / 2));
@@ -647,6 +725,7 @@ header {
   color: #4b554d;
 }
 
+/* Bloc de question mis en évidence dans chaque carte */
 .question {
   align-self: stretch;
   display: flex;
@@ -673,6 +752,7 @@ header {
   line-height: 1.45;
 }
 
+/* Bandeau final de la page d’accueil */
 .closing {
   min-height: 440px;
   display: flex;
@@ -704,22 +784,48 @@ header {
   letter-spacing: -0.045em;
 }
 
+/* Pied de page, informations du site et lecteur vidéo */
 footer {
-  min-height: 120px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.75fr);
   align-items: center;
-  justify-content: space-between;
+  gap: 40px;
   padding: 24px max(24px, calc((100vw - 1180px) / 2));
   background: #eeeadf;
   border-top: 1px solid var(--line);
 }
 
 footer p {
+  margin: 8px 0;
+}
+
+.footer-copy p,
+.footer-video p {
   font-family: system-ui, sans-serif;
   font-size: calc(var(--text-scale, 1) * (11px));
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+}
+
+.footer-video > p:first-child {
+  margin-top: 0;
+}
+
+#footer-video-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #17211b;
+}
+
+#footer-video-frame {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
 }
 
 .sr-only {
@@ -734,6 +840,7 @@ footer p {
   border: 0;
 }
 
+/* Pages de détail des cinq étapes */
 .detail-page header {
   position: relative;
   background: var(--cream);
@@ -743,6 +850,11 @@ footer p {
   border-bottom: 1px solid var(--line);
 }
 
+.detail-page.sections-locked main {
+  visibility: hidden;
+}
+
+/* En-tête de l’étape : numéro, titre et introduction */
 .detail-hero {
   min-height: 530px;
   display: grid;
@@ -790,6 +902,7 @@ footer p {
   line-height: 1.65;
 }
 
+/* Contenu de l’étape et grille des conseils pratiques */
 .detail-content {
   background: #eeeadf;
   border-top: 1px solid var(--line);
@@ -820,6 +933,7 @@ footer p {
   letter-spacing: -0.04em;
 }
 
+/* Cartes des conseils pratiques */
 .practice-grid {
   max-width: 1180px;
   margin: 0 auto;
@@ -858,6 +972,7 @@ footer p {
   line-height: 1.7;
 }
 
+/* Navigation entre l’étape précédente et la suivante */
 .detail-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -896,7 +1011,9 @@ footer p {
   font-weight: 400;
 }
 
+/* Adaptation aux écrans intermédiaires */
 @media (max-width: 980px) {
+  /* Réduit les espacements et adapte les grilles aux écrans intermédiaires */
   .nav { width: calc(100% - 40px); }
   .nav-links { gap: 16px; }
   .hero {
@@ -919,7 +1036,9 @@ footer p {
   }
 }
 
+/* Adaptation aux écrans mobiles */
 @media (max-width: 720px) {
+  /* En-tête et menu déroulant sur mobile */
   .nav {
     height: 74px;
   }
@@ -980,6 +1099,7 @@ footer p {
     font-weight: 400;
     text-transform: none;
   }
+  /* Accueil et roue sur une seule colonne */
   .wheel-hero {
     min-height: auto;
     grid-template-columns: 1fr;
@@ -1032,6 +1152,7 @@ footer p {
   .closing {
     min-height: 360px;
   }
+  /* Contenu des étapes sur une seule colonne */
   .detail-hero {
     grid-template-columns: 50px 1fr;
     gap: 20px;
@@ -1070,15 +1191,22 @@ footer p {
   .detail-nav strong {
     font-size: calc(var(--text-scale, 1) * (26px));
   }
+  /* Pied de page et fenêtre de déverrouillage sur petit écran */
   footer {
-    align-items: flex-start;
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
+
   footer p {
-    max-width: 150px;
-    text-align: right;
+    max-width: none;
+  }
+
+  .section-gate {
+    top: calc(100% - 2px);
   }
 }
 
+/* Respect des préférences de réduction des animations */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ring-two { animation: none; }

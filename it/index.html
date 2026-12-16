@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Un metodo in cinque passi per fermarsi, comprendere le proprie emozioni e rispondere con coraggio.">
+    <title>Le 5 N — Trovare la giusta misura</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <nav class="nav" aria-label="Navigazione principale">
+        <a class="brand" href="index.html" aria-label="Torna alla pagina iniziale">
+          <span class="brand-mark">5N</span>
+          <span>Le 5 N</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+          <span class="sr-only">Apri il menu</span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="noter.html">Notare</a></li>
+          <li><a href="nommer.html">Nominare</a></li>
+          <li><a href="neutraliser.html">Neutralizzare</a></li>
+          <li><a href="naviguer.html">Navigare</a></li>
+          <li><a href="nourrir.html">Nutrire</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="accueil">
+      <section class="hero wheel-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Una pratica per ritrovare la libertà di scelta</p>
+          <h1>Tra l'impulso<br>e la parola, ci siete <em>voi.</em></h1>
+          <p class="hero-intro">Un semplice percorso in cinque passi per riconoscere ciò che emerge, capire cosa è in gioco e agire in accordo con i vostri valori.</p>
+        </div>
+
+        <div class="wheel-zone">
+          <p class="wheel-instruction" id="wheel-instruction">
+            <span class="mouse-icon" aria-hidden="true"></span>
+            <span id="wheel-instruction-text">Afferrate la ruota e fatela girare</span>
+          </p>
+
+          <div class="hero-orbit" id="wheel" role="slider" tabindex="0" aria-label="Ruota delle 5 N" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Nessun passo rivelato">
+            <div class="orbit-ring ring-one"></div>
+            <div class="orbit-ring ring-two"></div>
+            <div class="orbit-center" id="wheel-center">
+              <div class="orbit-progress-ring" id="wheel-progress-ring" aria-hidden="true"></div>
+              <span id="wheel-center-label">Iniziare</span>
+              <strong id="wheel-center-name">Girate per scoprire</strong>
+            </div>
+
+            <button class="orbit-word word-one" type="button" data-step="0" data-page="noter.html" aria-label="Apri Notare">
+              <span>01</span>Notare
+            </button>
+            <button class="orbit-word word-two" type="button" data-step="1" data-page="nommer.html" aria-label="Apri Nominare">
+              <span>02</span>Nominare
+            </button>
+            <button class="orbit-word word-three" type="button" data-step="2" data-page="neutraliser.html" aria-label="Apri Neutralizzare">
+              <span>03</span>Neutralizzare
+            </button>
+            <button class="orbit-word word-four" type="button" data-step="3" data-page="naviguer.html" aria-label="Apri Navigare">
+              <span>04</span>Navigare
+            </button>
+            <button class="orbit-word word-five" type="button" data-step="4" data-page="nourrir.html" aria-label="Apri Nutrire">
+              <span>05</span>Nutrire
+            </button>
+          </div>
+
+          <div class="deployed-card" id="deployed-card" aria-live="polite">
+            <p>Apri questo passo</p>
+            <a id="deployed-link" href="noter.html">
+              <span id="deployed-name">Notare</span>
+              <strong aria-hidden="true">↗</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="video">
+      <div class="footer-copy">
+        <p>©2026</p>
+        <p>Questo sito è stato realizzato da Leonardo Costioli nell'ambito di un progetto accademico</p>
+        <p>Per maggiori informazioni e risorse aggiuntive, consultate il sito <a href="https://leadfromwithin.ch/fr" target="_blank" rel="noopener">Leadership e autocontrollo</a></p>
+      </div>
+      <div class="footer-video">
+        <p>Guardate il video fino alla fine per sbloccare le sezioni.</p>
+        <div id="footer-video-player" data-video-id="JWYoN4TJ3LE">
+          <div id="footer-video-frame"></div>
+        </div>
+        <p id="video-status" aria-live="polite">Il video non è ancora stato guardato fino alla fine.</p>
+      </div>
+    </footer>
+    <nav class="language-switch" aria-label="Lingua / scrittura"><strong>Lingua / scrittura</strong><a href="../index.html">Français</a><a href="../en/index.html">English</a><a href="../de/index.html">Deutsch</a><a href="index.html" aria-current="page">Italiano</a><a href="../eo/index.html">Esperanto</a><a href="../minecraft/index.html">Minecraft / SGA</a><a href="../morse/index.html">Morse</a><a href="../braille/index.html">Braille</a><a href="../lsf/index.html">LSF / Dactylologie</a></nav><script src="script.js"></script>
+  </body>
+</html>

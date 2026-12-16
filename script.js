@@ -64,6 +64,11 @@ if (mainNav) {
     <a class="section-gate-watch" href="index.html#video">Regarder la vidéo</a>
     <a class="section-gate-wheel" href="index.html#accueil">Non, je préfère tourner ma roue</a>
   `;
+  const switcher = document.querySelector(".language-switch");
+  if (switcher) {
+    const gateLanguages = switcher.cloneNode(true);
+    sectionGate.append(gateLanguages);
+  }
   sectionGateOverlay.append(sectionGate);
   document.body.append(sectionGateOverlay);
 

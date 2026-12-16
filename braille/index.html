@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="⠨⠥⠝⠑ ⠍⠿⠞⠓⠕⠙⠑ ⠑⠝ ⠉⠊⠝⠟ ⠿⠞⠁⠏⠑⠎ ⠏⠕⠥⠗ ⠋⠁⠊⠗⠑ ⠥⠝⠑ ⠏⠁⠥⠎⠑⠂ ⠉⠕⠍⠏⠗⠑⠝⠙⠗⠑ ⠎⠑⠎ ⠿⠍⠕⠞⠊⠕⠝⠎ ⠑⠞ ⠗⠿⠏⠕⠝⠙⠗⠑ ⠁⠧⠑⠉ ⠉⠕⠥⠗⠁⠛⠑⠲">
+    <title>⠨⠇⠑⠎ ⠠⠱ ⠨⠝ ⠤⠤ ⠨⠉⠓⠕⠊⠎⠊⠗ ⠎⠁ ⠚⠥⠎⠞⠑ ⠍⠑⠎⠥⠗⠑</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="encoded" data-encoding="braille">
+    <header>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="brand" href="index.html" aria-label="Retour à l'accueil">
+          <span class="brand-mark">5N</span>
+          <span>⠨⠇⠑⠎ ⠠⠱ ⠨⠝</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+          <span class="sr-only">⠨⠕⠥⠧⠗⠊⠗ ⠇⠑ ⠍⠑⠝⠥</span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="noter.html">⠨⠝⠕⠞⠑⠗</a></li>
+          <li><a href="nommer.html">⠨⠝⠕⠍⠍⠑⠗</a></li>
+          <li><a href="neutraliser.html">⠨⠝⠑⠥⠞⠗⠁⠇⠊⠎⠑⠗</a></li>
+          <li><a href="naviguer.html">⠨⠝⠁⠧⠊⠛⠥⠑⠗</a></li>
+          <li><a href="nourrir.html">⠨⠝⠕⠥⠗⠗⠊⠗</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="accueil">
+      <section class="hero wheel-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> ⠨⠥⠝⠑ ⠏⠗⠁⠞⠊⠟⠥⠑ ⠏⠕⠥⠗ ⠗⠑⠞⠗⠕⠥⠧⠑⠗ ⠙⠥ ⠉⠓⠕⠊⠭</p>
+          <h1>⠨⠑⠝⠞⠗⠑ ⠇⠄⠊⠍⠏⠥⠇⠎⠊⠕⠝<br>⠑⠞ ⠇⠁ ⠏⠁⠗⠕⠇⠑⠂ ⠊⠇ ⠽ ⠁ <em>⠧⠕⠥⠎⠲</em></h1>
+          <p class="hero-intro">⠨⠥⠝ ⠉⠓⠑⠍⠊⠝ ⠎⠊⠍⠏⠇⠑ ⠑⠝ ⠉⠊⠝⠟ ⠿⠞⠁⠏⠑⠎ ⠏⠕⠥⠗ ⠗⠑⠉⠕⠝⠝⠁⠩⠞⠗⠑ ⠉⠑ ⠟⠥⠊ ⠍⠕⠝⠞⠑⠂ ⠉⠕⠍⠏⠗⠑⠝⠙⠗⠑ ⠉⠑ ⠟⠥⠊ ⠎⠑ ⠚⠕⠥⠑ ⠑⠞ ⠁⠛⠊⠗ ⠑⠝ ⠁⠉⠉⠕⠗⠙ ⠁⠧⠑⠉ ⠧⠕⠎ ⠧⠁⠇⠑⠥⠗⠎⠲</p>
+        </div>
+
+        <div class="wheel-zone">
+          <p class="wheel-instruction" id="wheel-instruction">
+            <span class="mouse-icon" aria-hidden="true"></span>
+            <span id="wheel-instruction-text">⠨⠁⠞⠞⠗⠁⠏⠑⠵ ⠇⠁ ⠗⠕⠥⠑ ⠑⠞ ⠞⠕⠥⠗⠝⠑⠵⠤⠇⠁</span>
+          </p>
+
+          <div class="hero-orbit" id="wheel" role="slider" tabindex="0" aria-label="Roue des 5 N" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Aucune étape déployée">
+            <div class="orbit-ring ring-one"></div>
+            <div class="orbit-ring ring-two"></div>
+            <div class="orbit-center" id="wheel-center">
+              <div class="orbit-progress-ring" id="wheel-progress-ring" aria-hidden="true"></div>
+              <span id="wheel-center-label">⠨⠉⠕⠍⠍⠑⠝⠉⠑⠗</span>
+              <strong id="wheel-center-name">⠨⠞⠕⠥⠗⠝⠑⠵ ⠏⠕⠥⠗ ⠙⠿⠉⠕⠥⠧⠗⠊⠗</strong>
+            </div>
+
+            <button class="orbit-word word-one" type="button" data-step="0" data-page="noter.html" aria-label="Ouvrir Noter">
+              <span>⠠⠼⠡</span>⠨⠝⠕⠞⠑⠗
+            </button>
+            <button class="orbit-word word-two" type="button" data-step="1" data-page="nommer.html" aria-label="Ouvrir Nommer">
+              <span>⠠⠼⠣</span>⠨⠝⠕⠍⠍⠑⠗
+            </button>
+            <button class="orbit-word word-three" type="button" data-step="2" data-page="neutraliser.html" aria-label="Ouvrir Neutraliser">
+              <span>⠠⠼⠩</span>⠨⠝⠑⠥⠞⠗⠁⠇⠊⠎⠑⠗
+            </button>
+            <button class="orbit-word word-four" type="button" data-step="3" data-page="naviguer.html" aria-label="Ouvrir Naviguer">
+              <span>⠠⠼⠹</span>⠨⠝⠁⠧⠊⠛⠥⠑⠗
+            </button>
+            <button class="orbit-word word-five" type="button" data-step="4" data-page="nourrir.html" aria-label="Ouvrir Nourrir">
+              <span>⠠⠼⠱</span>⠨⠝⠕⠥⠗⠗⠊⠗
+            </button>
+          </div>
+
+          <div class="deployed-card" id="deployed-card" aria-live="polite">
+            <p>⠨⠕⠥⠧⠗⠊⠗ ⠉⠑⠞⠞⠑ ⠿⠞⠁⠏⠑</p>
+            <a id="deployed-link" href="noter.html">
+              <span id="deployed-name">⠨⠝⠕⠞⠑⠗</span>
+              <strong aria-hidden="true">↗</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="video">
+      <div class="footer-copy">
+        <p>©⠠⠣⠼⠣⠫</p>
+        <p>⠨⠉⠑ ⠎⠊⠞⠑ ⠁ ⠿⠞⠿ ⠗⠿⠁⠇⠊⠎⠿ ⠏⠁⠗ ⠨⠇⠑⠕⠝⠁⠗⠙⠕ ⠨⠉⠕⠎⠞⠊⠕⠇⠊ ⠙⠁⠝⠎ ⠇⠑ ⠉⠁⠙⠗⠑ ⠙⠄⠥⠝ ⠏⠗⠕⠚⠑⠞ ⠁⠉⠁⠙⠿⠍⠊⠟⠥⠑</p>
+        <p>⠨⠏⠕⠥⠗ ⠏⠇⠥⠎ ⠙⠄⠊⠝⠋⠕⠗⠍⠁⠞⠊⠕⠝⠎⠂ ⠑⠞ ⠙⠑⠎ ⠗⠑⠎⠎⠕⠥⠗⠉⠑⠎ ⠎⠥⠏⠏⠇⠿⠍⠑⠝⠞⠁⠊⠗⠑⠎⠂ ⠉⠕⠝⠎⠥⠇⠞⠑⠵ ⠇⠑ ⠎⠊⠞⠑ ⠙⠑ <a href="https://leadfromwithin.ch/fr" target="_blank" rel="noopener">⠨⠇⠑⠁⠙⠑⠗⠎⠓⠊⠏ ⠑⠞ ⠉⠕⠝⠞⠗⠹⠇⠑ ⠙⠑ ⠎⠕⠊</a></p>
+      </div>
+      <div class="footer-video">
+        <p>⠨⠗⠑⠛⠁⠗⠙⠑⠵ ⠇⠁ ⠧⠊⠙⠿⠕ ⠚⠥⠎⠟⠥⠄⠁⠥ ⠃⠕⠥⠞ ⠏⠕⠥⠗ ⠙⠿⠃⠇⠕⠟⠥⠑⠗ ⠇⠑⠎ ⠎⠑⠉⠞⠊⠕⠝⠎⠲</p>
+        <div id="footer-video-player" data-video-id="JWYoN4TJ3LE">
+          <div id="footer-video-frame"></div>
+        </div>
+        <p id="video-status" aria-live="polite">⠨⠇⠁ ⠧⠊⠙⠿⠕ ⠝⠄⠁ ⠏⠁⠎ ⠑⠝⠉⠕⠗⠑ ⠿⠞⠿ ⠧⠊⠎⠊⠕⠝⠝⠿⠑ ⠚⠥⠎⠟⠥⠄⠷ ⠇⠁ ⠋⠊⠝⠲</p>
+      </div>
+    </footer>
+    <p class="code-explanation">Braille français intégral Unicode, notation Antoine pour les chiffres. Affichage visuel : pas de points en relief. Transcription non validée par un spécialiste.</p><nav class="language-switch" aria-label="Langue / écriture"><strong>Langue / écriture</strong><a href="../index.html">Français</a><a href="../en/index.html">English</a><a href="../de/index.html">Deutsch</a><a href="../it/index.html">Italiano</a><a href="../eo/index.html">Esperanto</a><a href="../minecraft/index.html">Minecraft / SGA</a><a href="../morse/index.html">Morse</a><a href="index.html" aria-current="page">Braille</a><a href="../lsf/index.html">LSF / Dactylologie</a></nav><script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="⚍リᒷ ᒲᒷℸ̣⍑𝙹↸ᒷ ᒷリ ᓵ╎リᑑ ᒷℸ̣ᔑ!¡ᒷᓭ !¡𝙹⚍∷ ⎓ᔑ╎∷ᒷ ⚍リᒷ !¡ᔑ⚍ᓭᒷ, ᓵ𝙹ᒲ!¡∷ᒷリ↸∷ᒷ ᓭᒷᓭ ᒷᒲ𝙹ℸ̣╎𝙹リᓭ ᒷℸ̣ ∷ᒷ!¡𝙹リ↸∷ᒷ ᔑ⍊ᒷᓵ ᓵ𝙹⚍∷ᔑ⊣ᒷ.">
+    <title>ꖎᒷᓭ 5 リ — ᓵ⍑𝙹╎ᓭ╎∷ ᓭᔑ ⋮⚍ᓭℸ̣ᒷ ᒲᒷᓭ⚍∷ᒷ</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="encoded" data-encoding="minecraft">
+    <header>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="brand" href="index.html" aria-label="Retour à l'accueil">
+          <span class="brand-mark">5N</span>
+          <span>ꖎᒷᓭ 5 リ</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+          <span class="sr-only">𝙹⚍⍊∷╎∷ ꖎᒷ ᒲᒷリ⚍</span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="noter.html">リ𝙹ℸ̣ᒷ∷</a></li>
+          <li><a href="nommer.html">リ𝙹ᒲᒲᒷ∷</a></li>
+          <li><a href="neutraliser.html">リᒷ⚍ℸ̣∷ᔑꖎ╎ᓭᒷ∷</a></li>
+          <li><a href="naviguer.html">リᔑ⍊╎⊣⚍ᒷ∷</a></li>
+          <li><a href="nourrir.html">リ𝙹⚍∷∷╎∷</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="accueil">
+      <section class="hero wheel-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> ⚍リᒷ !¡∷ᔑℸ̣╎ᑑ⚍ᒷ !¡𝙹⚍∷ ∷ᒷℸ̣∷𝙹⚍⍊ᒷ∷ ↸⚍ ᓵ⍑𝙹╎̇/</p>
+          <h1>ᒷリℸ̣∷ᒷ ꖎ’╎ᒲ!¡⚍ꖎᓭ╎𝙹リ<br>ᒷℸ̣ ꖎᔑ !¡ᔑ∷𝙹ꖎᒷ, ╎ꖎ || ᔑ <em>⍊𝙹⚍ᓭ.</em></h1>
+          <p class="hero-intro">⚍リ ᓵ⍑ᒷᒲ╎リ ᓭ╎ᒲ!¡ꖎᒷ ᒷリ ᓵ╎リᑑ ᒷℸ̣ᔑ!¡ᒷᓭ !¡𝙹⚍∷ ∷ᒷᓵ𝙹リリᔑ╎ℸ̣∷ᒷ ᓵᒷ ᑑ⚍╎ ᒲ𝙹リℸ̣ᒷ, ᓵ𝙹ᒲ!¡∷ᒷリ↸∷ᒷ ᓵᒷ ᑑ⚍╎ ᓭᒷ ⋮𝙹⚍ᒷ ᒷℸ̣ ᔑ⊣╎∷ ᒷリ ᔑᓵᓵ𝙹∷↸ ᔑ⍊ᒷᓵ ⍊𝙹ᓭ ⍊ᔑꖎᒷ⚍∷ᓭ.</p>
+        </div>
+
+        <div class="wheel-zone">
+          <p class="wheel-instruction" id="wheel-instruction">
+            <span class="mouse-icon" aria-hidden="true"></span>
+            <span id="wheel-instruction-text">ᔑℸ̣ℸ̣∷ᔑ!¡ᒷ⨅ ꖎᔑ ∷𝙹⚍ᒷ ᒷℸ̣ ℸ̣𝙹⚍∷リᒷ⨅-ꖎᔑ</span>
+          </p>
+
+          <div class="hero-orbit" id="wheel" role="slider" tabindex="0" aria-label="Roue des 5 N" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Aucune étape déployée">
+            <div class="orbit-ring ring-one"></div>
+            <div class="orbit-ring ring-two"></div>
+            <div class="orbit-center" id="wheel-center">
+              <div class="orbit-progress-ring" id="wheel-progress-ring" aria-hidden="true"></div>
+              <span id="wheel-center-label">ᓵ𝙹ᒲᒲᒷリᓵᒷ∷</span>
+              <strong id="wheel-center-name">ℸ̣𝙹⚍∷リᒷ⨅ !¡𝙹⚍∷ ↸ᒷᓵ𝙹⚍⍊∷╎∷</strong>
+            </div>
+
+            <button class="orbit-word word-one" type="button" data-step="0" data-page="noter.html" aria-label="Ouvrir Noter">
+              <span>01</span>リ𝙹ℸ̣ᒷ∷
+            </button>
+            <button class="orbit-word word-two" type="button" data-step="1" data-page="nommer.html" aria-label="Ouvrir Nommer">
+              <span>02</span>リ𝙹ᒲᒲᒷ∷
+            </button>
+            <button class="orbit-word word-three" type="button" data-step="2" data-page="neutraliser.html" aria-label="Ouvrir Neutraliser">
+              <span>03</span>リᒷ⚍ℸ̣∷ᔑꖎ╎ᓭᒷ∷
+            </button>
+            <button class="orbit-word word-four" type="button" data-step="3" data-page="naviguer.html" aria-label="Ouvrir Naviguer">
+              <span>04</span>リᔑ⍊╎⊣⚍ᒷ∷
+            </button>
+            <button class="orbit-word word-five" type="button" data-step="4" data-page="nourrir.html" aria-label="Ouvrir Nourrir">
+              <span>05</span>リ𝙹⚍∷∷╎∷
+            </button>
+          </div>
+
+          <div class="deployed-card" id="deployed-card" aria-live="polite">
+            <p>𝙹⚍⍊∷╎∷ ᓵᒷℸ̣ℸ̣ᒷ ᒷℸ̣ᔑ!¡ᒷ</p>
+            <a id="deployed-link" href="noter.html">
+              <span id="deployed-name">リ𝙹ℸ̣ᒷ∷</span>
+              <strong aria-hidden="true">↗</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="video">
+      <div class="footer-copy">
+        <p>©2026</p>
+        <p>ᓵᒷ ᓭ╎ℸ̣ᒷ ᔑ ᒷℸ̣ᒷ ∷ᒷᔑꖎ╎ᓭᒷ !¡ᔑ∷ ꖎᒷ𝙹リᔑ∷↸𝙹 ᓵ𝙹ᓭℸ̣╎𝙹ꖎ╎ ↸ᔑリᓭ ꖎᒷ ᓵᔑ↸∷ᒷ ↸'⚍リ !¡∷𝙹⋮ᒷℸ̣ ᔑᓵᔑ↸ᒷᒲ╎ᑑ⚍ᒷ</p>
+        <p>!¡𝙹⚍∷ !¡ꖎ⚍ᓭ ↸'╎リ⎓𝙹∷ᒲᔑℸ̣╎𝙹リᓭ, ᒷℸ̣ ↸ᒷᓭ ∷ᒷᓭᓭ𝙹⚍∷ᓵᒷᓭ ᓭ⚍!¡!¡ꖎᒷᒲᒷリℸ̣ᔑ╎∷ᒷᓭ, ᓵ𝙹リᓭ⚍ꖎℸ̣ᒷ⨅ ꖎᒷ ᓭ╎ℸ̣ᒷ ↸ᒷ <a href="https://leadfromwithin.ch/fr" target="_blank" rel="noopener">ꖎᒷᔑ↸ᒷ∷ᓭ⍑╎!¡ ᒷℸ̣ ᓵ𝙹リℸ̣∷𝙹ꖎᒷ ↸ᒷ ᓭ𝙹╎</a></p>
+      </div>
+      <div class="footer-video">
+        <p>∷ᒷ⊣ᔑ∷↸ᒷ⨅ ꖎᔑ ⍊╎↸ᒷ𝙹 ⋮⚍ᓭᑑ⚍’ᔑ⚍ ʖ𝙹⚍ℸ̣ !¡𝙹⚍∷ ↸ᒷʖꖎ𝙹ᑑ⚍ᒷ∷ ꖎᒷᓭ ᓭᒷᓵℸ̣╎𝙹リᓭ.</p>
+        <div id="footer-video-player" data-video-id="JWYoN4TJ3LE">
+          <div id="footer-video-frame"></div>
+        </div>
+        <p id="video-status" aria-live="polite">ꖎᔑ ⍊╎↸ᒷ𝙹 リ’ᔑ !¡ᔑᓭ ᒷリᓵ𝙹∷ᒷ ᒷℸ̣ᒷ ⍊╎ᓭ╎𝙹リリᒷᒷ ⋮⚍ᓭᑑ⚍’ᔑ ꖎᔑ ⎓╎リ.</p>
+      </div>
+    </footer>
+    <p class="code-explanation">Alphabet galactique standard (SGA) : transcription du français avec des approximations Unicode. Les accents sont simplifiés.</p><nav class="language-switch" aria-label="Langue / écriture"><strong>Langue / écriture</strong><a href="../index.html">Français</a><a href="../en/index.html">English</a><a href="../de/index.html">Deutsch</a><a href="../it/index.html">Italiano</a><a href="../eo/index.html">Esperanto</a><a href="index.html" aria-current="page">Minecraft / SGA</a><a href="../morse/index.html">Morse</a><a href="../braille/index.html">Braille</a><a href="../lsf/index.html">LSF / Dactylologie</a></nav><script src="script.js"></script>
+  </body>
+</html>

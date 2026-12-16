@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="eo">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kvinpaŝa metodo por paŭzi, kompreni siajn emociojn kaj kuraĝe respondi.">
+    <title>La 5 N — Trovi la ĝustan mezuron</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <nav class="nav" aria-label="Ĉefa navigado">
+        <a class="brand" href="index.html" aria-label="Reen al la ĉefpaĝo">
+          <span class="brand-mark">5N</span>
+          <span>La 5 N</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+          <span class="sr-only">Malfermi la menuon</span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="noter.html">Noti</a></li>
+          <li><a href="nommer.html">Nomi</a></li>
+          <li><a href="neutraliser.html">Neŭtraligi</a></li>
+          <li><a href="naviguer.html">Navigi</a></li>
+          <li><a href="nourrir.html">Nutri</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="accueil">
+      <section class="hero wheel-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Praktiko por reakiri la liberecon elekti</p>
+          <h1>Inter impulso<br>kaj parolo estas <em>vi.</em></h1>
+          <p class="hero-intro">Simpla vojo en kvin paŝoj por rekoni tion, kio ekestas, kompreni tion, kio gravas, kaj agi konforme al viaj valoroj.</p>
+        </div>
+
+        <div class="wheel-zone">
+          <p class="wheel-instruction" id="wheel-instruction">
+            <span class="mouse-icon" aria-hidden="true"></span>
+            <span id="wheel-instruction-text">Prenu la radon kaj turnu ĝin</span>
+          </p>
+
+          <div class="hero-orbit" id="wheel" role="slider" tabindex="0" aria-label="Rado de la 5 N" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Neniu paŝo malkaŝita">
+            <div class="orbit-ring ring-one"></div>
+            <div class="orbit-ring ring-two"></div>
+            <div class="orbit-center" id="wheel-center">
+              <div class="orbit-progress-ring" id="wheel-progress-ring" aria-hidden="true"></div>
+              <span id="wheel-center-label">Komenci</span>
+              <strong id="wheel-center-name">Turnu por malkovri</strong>
+            </div>
+
+            <button class="orbit-word word-one" type="button" data-step="0" data-page="noter.html" aria-label="Malfermi Noti">
+              <span>01</span>Noti
+            </button>
+            <button class="orbit-word word-two" type="button" data-step="1" data-page="nommer.html" aria-label="Malfermi Nomi">
+              <span>02</span>Nomi
+            </button>
+            <button class="orbit-word word-three" type="button" data-step="2" data-page="neutraliser.html" aria-label="Malfermi Neŭtraligi">
+              <span>03</span>Neŭtraligi
+            </button>
+            <button class="orbit-word word-four" type="button" data-step="3" data-page="naviguer.html" aria-label="Malfermi Navigi">
+              <span>04</span>Navigi
+            </button>
+            <button class="orbit-word word-five" type="button" data-step="4" data-page="nourrir.html" aria-label="Malfermi Nutri">
+              <span>05</span>Nutri
+            </button>
+          </div>
+
+          <div class="deployed-card" id="deployed-card" aria-live="polite">
+            <p>Malfermi ĉi tiun paŝon</p>
+            <a id="deployed-link" href="noter.html">
+              <span id="deployed-name">Noti</span>
+              <strong aria-hidden="true">↗</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="video">
+      <div class="footer-copy">
+        <p>©2026</p>
+        <p>Ĉi tiu retejo estis kreita de Leonardo Costioli kadre de akademia projekto</p>
+        <p>Por pliaj informoj kaj rimedoj, vizitu la retejon <a href="https://leadfromwithin.ch/fr" target="_blank" rel="noopener">Gvidado kaj memregado</a></p>
+      </div>
+      <div class="footer-video">
+        <p>Spektu la filmeton ĝis la fino por malŝlosi la sekciojn.</p>
+        <div id="footer-video-player" data-video-id="JWYoN4TJ3LE">
+          <div id="footer-video-frame"></div>
+        </div>
+        <p id="video-status" aria-live="polite">La filmeto ankoraŭ ne estis spektita ĝis la fino.</p>
+      </div>
+    </footer>
+    <nav class="language-switch" aria-label="Lingvo / skribo"><strong>Lingvo / skribo</strong><a href="../index.html">Français</a><a href="../en/index.html">English</a><a href="../de/index.html">Deutsch</a><a href="../it/index.html">Italiano</a><a href="index.html" aria-current="page">Esperanto</a><a href="../minecraft/index.html">Minecraft / SGA</a><a href="../morse/index.html">Morse</a><a href="../braille/index.html">Braille</a><a href="../lsf/index.html">LSF / Dactylologie</a></nav><script src="script.js"></script>
+  </body>
+</html>

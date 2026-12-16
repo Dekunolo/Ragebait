@@ -145,28 +145,46 @@ header {
   transform: scaleX(1);
 }
 
-/* Fenêtre qui indique comment débloquer les étapes */
-.section-gate {
-  position: absolute;
-  top: calc(100% - 8px);
-  right: 0;
-  z-index: 30;
-  width: min(340px, calc(100vw - 32px));
-  padding: 20px;
-  border: 1px solid var(--ink);
-  background: var(--cream);
-  box-shadow: 0 12px 32px rgba(23, 33, 27, 0.18);
-  color: var(--ink);
-  font-family: system-ui, sans-serif;
+/* Voile et fenêtre centrale affichés tant que les étapes sont verrouillées */
+.section-gate-overlay {
+  position: fixed;
+  z-index: 10001;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(23, 33, 27, 0.58);
+  backdrop-filter: blur(3px);
 }
 
-.section-gate[hidden] {
+.section-gate-overlay[hidden] {
   display: none;
+}
+
+.section-gate {
+  position: relative;
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 0 18px 56px rgba(23, 33, 27, 0.3);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
 }
 
 .section-gate p {
   margin: 0 0 12px;
   font-size: calc(var(--text-scale, 1) * (13px));
+}
+
+.section-gate h2 {
+  margin: 0 0 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: calc(var(--text-scale, 1) * (clamp(30px, 6vw, 42px)));
+  font-weight: 400;
+  line-height: 1.05;
 }
 
 .section-gate .section-gate-label {
@@ -425,7 +443,26 @@ header {
   backdrop-filter: blur(4px);
 }
 
+/* Anneau vert dont la taille indique le nombre d’étapes parcourues */
+.orbit-progress-ring {
+  position: absolute;
+  inset: -14px;
+  border: 2px solid var(--sage-dark);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: transform 450ms ease, opacity 250ms ease;
+  pointer-events: none;
+}
+
+.orbit-progress-ring.visible {
+  opacity: 1;
+  transform: scale(var(--wheel-ring-scale, 0.92));
+}
+
 .orbit-center span {
+  position: relative;
+  z-index: 1;
   font-family: system-ui, sans-serif;
   font-size: calc(var(--text-scale, 1) * (9px));
   text-transform: uppercase;
@@ -433,6 +470,8 @@ header {
 }
 
 .orbit-center strong {
+  position: relative;
+  z-index: 1;
   max-width: 110px;
   font-size: calc(var(--text-scale, 1) * (20px));
   line-height: 1.05;
@@ -1201,9 +1240,6 @@ footer p {
     max-width: none;
   }
 
-  .section-gate {
-    top: calc(100% - 2px);
-  }
 }
 
 /* Respect des préférences de réduction des animations */

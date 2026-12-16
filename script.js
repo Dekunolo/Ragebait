@@ -1,12 +1,46 @@
 // Le visionnage terminé est mémorisé pour conserver l’accès entre les pages.
 const sectionUnlockKey = "5n-sections-unlocked";
+const wheelUnlockChoiceKey = "5n-wheel-unlock-chosen";
+const wheelProgressKey = "5n-wheel-unlock-progress";
+const popupDismissedAtKey = "5n-unlock-popup-dismissed-at";
+const popupIntervalMs = 10_000;
 let sectionsUnlocked = localStorage.getItem(sectionUnlockKey) === "true";
+let wheelUnlockChosen = !sectionsUnlocked && localStorage.getItem(wheelUnlockChoiceKey) === "true";
 const mainNav = document.querySelector(".nav");
 let sectionGate;
+let sectionGateOverlay;
+let sectionGateTimer;
+
+const showSectionGate = () => {
+  if (sectionsUnlocked || !sectionGateOverlay) return;
+  sectionGateOverlay.hidden = false;
+  sectionGate.querySelector("a")?.focus({ preventScroll: true });
+};
+
+// Programme la prochaine apparition tant que l’accès n’est pas débloqué.
+const scheduleSectionGate = (delay) => {
+  window.clearTimeout(sectionGateTimer);
+  if (sectionsUnlocked || !sectionGateOverlay) return;
+
+  sectionGateTimer = window.setTimeout(() => {
+    showSectionGate();
+    scheduleSectionGate(popupIntervalMs);
+  }, delay);
+};
+
+const dismissSectionGate = () => {
+  if (!sectionGateOverlay || sectionsUnlocked) return;
+  sectionGateOverlay.hidden = true;
+  sessionStorage.setItem(popupDismissedAtKey, String(Date.now()));
+  scheduleSectionGate(popupIntervalMs);
+};
 
 const updateSectionsAccess = () => {
   document.body.classList.toggle("sections-locked", !sectionsUnlocked);
-  if (sectionGate) sectionGate.hidden = sectionsUnlocked;
+  if (sectionsUnlocked) {
+    if (sectionGateOverlay) sectionGateOverlay.hidden = true;
+    window.clearTimeout(sectionGateTimer);
+  }
 
   const videoStatus = document.querySelector("#video-status");
   if (videoStatus && sectionsUnlocked) {
@@ -15,19 +49,73 @@ const updateSectionsAccess = () => {
 };
 
 if (mainNav) {
-  sectionGate = document.createElement("aside");
+  sectionGateOverlay = document.createElement("div");
+  sectionGateOverlay.className = "section-gate-overlay";
+  sectionGateOverlay.hidden = true;
+  sectionGate = document.createElement("section");
   sectionGate.className = "section-gate";
-  sectionGate.setAttribute("aria-label", "Débloquer les sections");
+  sectionGate.setAttribute("role", "dialog");
+  sectionGate.setAttribute("aria-modal", "true");
+  sectionGate.setAttribute("aria-labelledby", "section-gate-title");
   sectionGate.innerHTML = `
     <p class="section-gate-label">Accès aux 5 étapes</p>
+    <h2 id="section-gate-title">Débloquez les cinq étapes</h2>
     <p>Regardez la vidéo du pied de page jusqu’au bout pour débloquer les sections.</p>
     <a class="section-gate-watch" href="index.html#video">Regarder la vidéo</a>
     <a class="section-gate-wheel" href="index.html#accueil">Non, je préfère tourner ma roue</a>
   `;
-  mainNav.append(sectionGate);
+  sectionGateOverlay.append(sectionGate);
+  document.body.append(sectionGateOverlay);
+
+  sectionGate.querySelector(".section-gate-wheel").addEventListener("click", () => {
+    if (sectionsUnlocked) return;
+
+    const wheel = document.querySelector("#wheel");
+    const storedProgress = wheel
+      ? Number(wheel.getAttribute("aria-valuenow"))
+      : Number(localStorage.getItem(wheelProgressKey) || 0);
+    const progress = Number.isInteger(storedProgress) && storedProgress >= 0 && storedProgress <= 5
+      ? storedProgress
+      : 0;
+
+    wheelUnlockChosen = true;
+    localStorage.setItem(wheelUnlockChoiceKey, "true");
+    localStorage.setItem(wheelProgressKey, String(progress));
+    updateSectionsAccess();
+    document.dispatchEvent(new Event("5n-wheel-unlock-selected"));
+  });
+
+  sectionGate.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      dismissSectionGate();
+    }
+  });
 }
 
 updateSectionsAccess();
+
+if (!sectionsUnlocked && sectionGateOverlay) {
+  const lastDismissedAt = Number(sessionStorage.getItem(popupDismissedAtKey));
+  const elapsed = Date.now() - lastDismissedAt;
+  const initialDelay = Number.isFinite(lastDismissedAt) && lastDismissedAt > 0
+    ? Math.min(popupIntervalMs, Math.max(0, popupIntervalMs - elapsed))
+    : 0;
+
+  if (initialDelay === 0) {
+    showSectionGate();
+    scheduleSectionGate(popupIntervalMs);
+  } else {
+    scheduleSectionGate(initialDelay);
+  }
+}
+
+// Synchronise la fermeture de la fenêtre entre plusieurs onglets ouverts.
+window.addEventListener("storage", (event) => {
+  if (event.key !== sectionUnlockKey || event.newValue !== "true") return;
+  sectionsUnlocked = true;
+  wheelUnlockChosen = false;
+  updateSectionsAccess();
+});
 
 // Empêche les liens directs vers les étapes tant que la vidéo n’est pas terminée.
 document.addEventListener("click", (event) => {
@@ -39,7 +127,7 @@ document.addEventListener("click", (event) => {
   }
 
   event.preventDefault();
-  if (sectionGate) sectionGate.hidden = false;
+  showSectionGate();
 }, true);
 
 // Ouvre et referme le menu de navigation mobile.
@@ -229,13 +317,22 @@ if (wheel) {
   const names = ["Noter", "Nommer", "Neutraliser", "Naviguer", "Nourrir"];
   const links = ["noter.html", "nommer.html", "neutraliser.html", "naviguer.html", "nourrir.html"];
   const steps = Array.from(wheel.querySelectorAll(".orbit-word"));
-  const center = document.querySelector("#wheel-center");
+  const centerLabel = document.querySelector("#wheel-center-label");
+  const centerName = document.querySelector("#wheel-center-name");
   const card = document.querySelector("#deployed-card");
   const cardName = document.querySelector("#deployed-name");
   const cardLink = document.querySelector("#deployed-link");
   const instruction = document.querySelector("#wheel-instruction");
+  const instructionText = document.querySelector("#wheel-instruction-text");
+  const progressRing = document.querySelector("#wheel-progress-ring");
 
-  let checkpoint = 0;
+  const savedProgress = Number(localStorage.getItem(wheelProgressKey));
+  const canRestoreCompletedWheel = sectionsUnlocked && savedProgress === names.length;
+  const canRestoreWheelChallenge = wheelUnlockChosen
+    && Number.isInteger(savedProgress)
+    && savedProgress >= 0
+    && savedProgress <= names.length;
+  let checkpoint = canRestoreWheelChallenge || canRestoreCompletedWheel ? savedProgress : 0;
   let dragProgress = 0;
   let dragging = false;
   let lastAngle = 0;
@@ -243,6 +340,25 @@ if (wheel) {
   const setWheel = (rotation) => {
     wheel.style.transform = `rotate(${rotation}deg)`;
   };
+
+  const unlockSectionsWithWheel = () => {
+    sectionsUnlocked = true;
+    wheelUnlockChosen = false;
+    localStorage.setItem(sectionUnlockKey, "true");
+    localStorage.setItem(wheelProgressKey, String(names.length));
+    localStorage.removeItem(wheelUnlockChoiceKey);
+    if (instructionText) instructionText.textContent = "Les cinq étapes sont débloquées !";
+    // Une fois le parcours terminé, l’étape proposée en premier est « Noter ».
+    cardName.textContent = names[0];
+    cardLink.href = links[0];
+    updateSectionsAccess();
+  };
+
+  document.addEventListener("5n-wheel-unlock-selected", () => {
+    instruction?.classList.remove("hidden");
+    if (instructionText) instructionText.textContent = `Étapes tournées : ${checkpoint} sur ${names.length}`;
+    if (checkpoint === names.length) unlockSectionsWithWheel();
+  });
 
   // Met à jour l’étape active, son texte et le lien vers sa page.
   const deploy = (count) => {
@@ -257,12 +373,27 @@ if (wheel) {
       : "Aucune étape déployée");
 
     if (count > 0) {
-      instruction?.classList.add("hidden");
-      center.innerHTML = `<span>Étape ${String(count).padStart(2, "0")}</span><strong>${names[count - 1]}</strong>`;
+      if (wheelUnlockChosen) {
+        instruction?.classList.remove("hidden");
+        if (instructionText) instructionText.textContent = `Étapes tournées : ${count} sur ${names.length}`;
+      } else {
+        instruction?.classList.add("hidden");
+      }
+      centerLabel.textContent = `Étape ${String(count).padStart(2, "0")}`;
+      centerName.textContent = names[count - 1];
     } else {
       instruction?.classList.remove("hidden");
-      center.innerHTML = "<span>Commencer</span><strong>Tournez pour découvrir</strong>";
+      if (instructionText) {
+        instructionText.textContent = wheelUnlockChosen
+          ? `Étapes tournées : 0 sur ${names.length}`
+          : "Attrapez la roue et tournez-la";
+      }
+      centerLabel.textContent = "Commencer";
+      centerName.textContent = "Tournez pour découvrir";
     }
+
+    progressRing?.classList.toggle("visible", count > 0);
+    progressRing?.style.setProperty("--wheel-ring-scale", String(0.92 + Math.max(0, count - 1) * 0.08));
 
     if (count === 0) {
       card.classList.remove("visible");
@@ -271,6 +402,16 @@ if (wheel) {
       cardLink.href = links[count - 1];
       card.classList.add("visible");
       card.firstElementChild.textContent = "Ouvrir cette étape";
+    }
+
+    if (count === names.length && canRestoreCompletedWheel) {
+      cardName.textContent = names[0];
+      cardLink.href = links[0];
+    }
+
+    if (wheelUnlockChosen) {
+      localStorage.setItem(wheelProgressKey, String(count));
+      if (count === names.length) unlockSectionsWithWheel();
     }
   };
 
@@ -302,7 +443,7 @@ if (wheel) {
     lastAngle = angle;
 
     const incrementalTurn = (pointerDelta) => {
-      const resistance = 1 + checkpoint * 0.55;
+      const resistance = 1 + checkpoint * 0.5 + Math.abs(dragProgress) * 0.05;
       return pointerDelta * (0.16 / resistance);
     };
 
@@ -355,14 +496,15 @@ if (wheel) {
       if (stepIndex === checkpoint - 1) {
         if (sectionsUnlocked) {
           window.location.href = step.dataset.page;
-        } else if (sectionGate) {
-          sectionGate.hidden = false;
+        } else {
+          showSectionGate();
         }
       }
     });
   });
 
-  deploy(0);
+  setWheel(checkpoint * 72);
+  deploy(checkpoint);
 }
 
 // Le lecteur YouTube débloque les étapes lorsque son état passe à « terminé ».
@@ -378,7 +520,9 @@ if (videoContainer) {
         onStateChange: (event) => {
           if (event.data === window.YT.PlayerState.ENDED) {
             sectionsUnlocked = true;
+            wheelUnlockChosen = false;
             localStorage.setItem(sectionUnlockKey, "true");
+            localStorage.removeItem(wheelUnlockChoiceKey);
             updateSectionsAccess();
           }
         },

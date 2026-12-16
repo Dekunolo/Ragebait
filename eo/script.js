@@ -1,5 +1,6 @@
 // Le visionnage terminé est mémorisé pour conserver l’accès entre les pages.
 const sectionUnlockKey = "5n-sections-unlocked";
+const sectionUnlockMethodKey = "5n-sections-unlock-method";
 const wheelUnlockChoiceKey = "5n-wheel-unlock-chosen";
 const wheelProgressKey = "5n-wheel-unlock-progress";
 const popupDismissedAtKey = "5n-unlock-popup-dismissed-at";
@@ -7,6 +8,28 @@ const popupIntervalMs = 10_000;
 let sectionsUnlocked = localStorage.getItem(sectionUnlockKey) === "true";
 let wheelUnlockChosen = !sectionsUnlocked && localStorage.getItem(wheelUnlockChoiceKey) === "true";
 const mainNav = document.querySelector(".nav");
+const brandLink = mainNav?.querySelector(".brand");
+if (brandLink) {
+  brandLink.href = window.location.href;
+  brandLink.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const savedProgress = Number(localStorage.getItem(wheelProgressKey));
+    const unlockMethod = localStorage.getItem(sectionUnlockMethodKey);
+    const unlockedByWheel = localStorage.getItem(sectionUnlockKey) === "true"
+      && (unlockMethod === "wheel" || (!unlockMethod && savedProgress === 5));
+
+    localStorage.setItem(wheelProgressKey, "0");
+    if (unlockedByWheel) {
+      localStorage.removeItem(sectionUnlockKey);
+      localStorage.removeItem(sectionUnlockMethodKey);
+      localStorage.setItem(wheelUnlockChoiceKey, "true");
+    }
+    sessionStorage.removeItem(popupDismissedAtKey);
+    window.location.reload();
+  });
+}
+
 let sectionGate;
 let sectionGateOverlay;
 let sectionGateTimer;
@@ -65,9 +88,44 @@ if (mainNav) {
     <a class="section-gate-wheel" href="index.html#accueil">Ne, mi preferas turni mian radon</a>
   `;
   const switcher = document.querySelector(".language-switch");
-  if (switcher) {
-    const gateLanguages = switcher.cloneNode(true);
-    sectionGate.append(gateLanguages);
+  const brand = mainNav.querySelector(".brand");
+  if (switcher && brand) {
+    const currentLanguage = switcher.querySelector('a[aria-current="page"]');
+    const languageLabel = switcher.getAttribute("aria-label")
+      || switcher.querySelector("strong")?.textContent.trim()
+      || "Language";
+    const languageToggle = document.createElement("button");
+    languageToggle.className = "language-switch-toggle";
+    languageToggle.type = "button";
+    languageToggle.textContent = currentLanguage?.textContent.trim() || languageLabel;
+    languageToggle.setAttribute("aria-label", languageLabel);
+    languageToggle.setAttribute("aria-expanded", "false");
+
+    const languageOptions = document.createElement("div");
+    languageOptions.className = "language-switch-options";
+    languageOptions.id = "language-switch-options";
+    languageOptions.hidden = true;
+    languageToggle.setAttribute("aria-controls", languageOptions.id);
+    switcher.querySelectorAll("a").forEach((link) => languageOptions.append(link));
+    switcher.replaceChildren(languageToggle, languageOptions);
+    switcher.classList.add("language-switch-header");
+    brand.insertAdjacentElement("afterend", switcher);
+
+    const closeLanguageOptions = () => {
+      languageOptions.hidden = true;
+      languageToggle.setAttribute("aria-expanded", "false");
+    };
+
+    languageToggle.addEventListener("click", () => {
+      languageOptions.hidden = !languageOptions.hidden;
+      languageToggle.setAttribute("aria-expanded", String(!languageOptions.hidden));
+    });
+    document.addEventListener("click", (event) => {
+      if (!switcher.contains(event.target)) closeLanguageOptions();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLanguageOptions();
+    });
   }
   sectionGateOverlay.append(sectionGate);
   document.body.append(sectionGateOverlay);
@@ -350,6 +408,7 @@ if (wheel) {
     sectionsUnlocked = true;
     wheelUnlockChosen = false;
     localStorage.setItem(sectionUnlockKey, "true");
+    localStorage.setItem(sectionUnlockMethodKey, "wheel");
     localStorage.setItem(wheelProgressKey, String(names.length));
     localStorage.removeItem(wheelUnlockChoiceKey);
     if (instructionText) instructionText.textContent = "Ĉiuj kvin paŝoj estas malŝlositaj!";
@@ -449,7 +508,7 @@ if (wheel) {
 
     const incrementalTurn = (pointerDelta) => {
       const resistance = 1 + checkpoint * 0.5 + Math.abs(dragProgress) * 0.05;
-      return pointerDelta * (0.16 / resistance);
+      return pointerDelta * (0.08 / resistance);
     };
 
     dragProgress += incrementalTurn(delta);
@@ -527,6 +586,7 @@ if (videoContainer) {
             sectionsUnlocked = true;
             wheelUnlockChosen = false;
             localStorage.setItem(sectionUnlockKey, "true");
+            localStorage.setItem(sectionUnlockMethodKey, "video");
             localStorage.removeItem(wheelUnlockChoiceKey);
             updateSectionsAccess();
           }

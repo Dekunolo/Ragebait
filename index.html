@@ -1,23 +1,32 @@
 <!DOCTYPE html>
 <html lang="fr">
+  <!-- La partie "head" contient les informations techniques et les liens vers les ressources. -->
   <head>
+    <!-- "UTF-8" permet d'afficher correctement les accents français. -->
     <meta charset="UTF-8">
+    <!-- Cette balise adapte la mise en page aux écrans mobiles. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Le résumé peut être utilisé par les moteurs de recherche. -->
     <meta name="description" content="Une méthode en cinq étapes pour faire une pause, comprendre ses émotions et répondre avec courage.">
     <title>Les 5 N — Choisir sa juste mesure</title>
+    <!-- Charge toutes les couleurs, tailles et dispositions depuis style.css. -->
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
+    <!-- L'en-tête contient le logo et le menu principal. -->
     <header>
       <nav class="nav" aria-label="Navigation principale">
+        <!-- La marque permet de revenir à la page d'accueil. -->
         <a class="brand" href="index.html" aria-label="Retour à l'accueil">
           <span class="brand-mark">5N</span>
           <span>Les 5 N</span>
         </a>
+        <!-- Ce bouton ouvre ou ferme le menu sur les petits écrans. -->
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
           <span></span><span></span>
           <span class="sr-only">Ouvrir le menu</span>
         </button>
+        <!-- Liste des cinq pages d'étapes du site. -->
         <ul class="nav-links" id="nav-links">
           <li><a href="noter.html">Noter</a></li>
           <li><a href="nommer.html">Nommer</a></li>
@@ -28,14 +37,17 @@
       </nav>
     </header>
 
+    <!-- Le contenu principal de la page commence ici. -->
     <main id="accueil">
       <section class="hero wheel-hero">
         <div class="hero-copy">
+          <!-- Un mot d'introduction et le titre principal de la page. -->
           <p class="eyebrow"><span></span> Une pratique pour retrouver du choix</p>
           <h1>Entre l’impulsion<br>et la parole, il y a <em>vous.</em></h1>
           <p class="hero-intro">Un chemin simple en cinq étapes pour reconnaître ce qui monte, comprendre ce qui se joue et agir en accord avec vos valeurs.</p>
         </div>
 
+        <!-- Zone contenant les instructions et la roue interactive. -->
         <div class="wheel-zone">
           <p class="wheel-instruction" id="wheel-instruction">
             <span class="mouse-icon" aria-hidden="true"></span>
@@ -43,14 +55,17 @@
           </p>
 
           <div class="hero-orbit" id="wheel" role="slider" tabindex="0" aria-label="Roue des 5 N" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Aucune étape déployée">
+            <!-- Les deux anneaux décoratifs tournent autour de la roue. -->
             <div class="orbit-ring ring-one"></div>
             <div class="orbit-ring ring-two"></div>
+            <!-- Centre de la roue : son texte change selon le nombre d'étapes tournées. -->
             <div class="orbit-center" id="wheel-center">
               <div class="orbit-progress-ring" id="wheel-progress-ring" aria-hidden="true"></div>
               <span id="wheel-center-label">Commencer</span>
               <strong id="wheel-center-name">Tournez pour découvrir</strong>
             </div>
 
+            <!-- Chaque bouton représente une étape. data-page indique sa page HTML. -->
             <button class="orbit-word word-one" type="button" data-step="0" data-page="noter.html" aria-label="Ouvrir Noter">
               <span>01</span>Noter
             </button>
@@ -68,6 +83,7 @@
             </button>
           </div>
 
+          <!-- Carte affichée après le choix d'une étape sur la roue. -->
           <div class="deployed-card" id="deployed-card" aria-live="polite">
             <p>Ouvrir cette étape</p>
             <a id="deployed-link" href="noter.html">
@@ -79,6 +95,7 @@
       </section>
     </main>
 
+    <!-- Le pied de page contient les crédits et le lecteur de la vidéo. -->
     <footer id="video">
       <div class="footer-copy">
         <p>©2026</p>
@@ -93,6 +110,7 @@
         <p id="video-status" aria-live="polite">La vidéo n’a pas encore été visionnée jusqu’à la fin.</p>
       </div>
     </footer>
+    <!-- Le menu de langue est placé après le pied de page. -->
     <nav class="language-switch" aria-label="Langue / écriture"><strong>Langue / écriture</strong><a href="index.html" aria-current="page">Français</a><a href="en/index.html">English</a><a href="de/index.html">Deutsch</a><a href="it/index.html">Italiano</a><a href="eo/index.html">Esperanto</a><a href="minecraft/index.html">Minecraft / SGA</a><a href="morse/index.html">Morse</a><a href="braille/index.html">Braille</a><a href="lsf/index.html">LSF / Dactylologie</a></nav><script src="script.js"></script>
   </body>
 </html>

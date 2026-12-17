@@ -1273,24 +1273,39 @@ footer p {
   * { transition-duration: 0.01ms !important; }
 }
 
-/* Ajustements multilingues */
+/* Ajustements multilingues :
+ * Ces règles évitent que les longs traductions dépassent les boutons.
+ * Elles contrôlent aussi le menu déroulant des langues sur toutes les pages. */
+
+/* Le menu conserve une petite taille malgré l'ajout de nombreuses langues. */
 .nav-links { gap: clamp(8px, 1.5vw, 22px); }
 .nav-links a { letter-spacing: .02em; }
+
+/* Ces tailles doivent s'adapter automatiquement aux titres traduits. */
 .detail-title h1 {font-size:calc(var(--text-scale,1)*clamp(44px,7vw,110px));overflow-wrap:anywhere;line-height:.95;}
 .hero h1 {overflow-wrap:anywhere;line-height:1;}
 .orbit-word {overflow-wrap:anywhere;padding:6px;line-height:1.1;letter-spacing:0;}
+
+/* Menu horizontal des langues sur ordinateur. */
 .language-switch {padding:22px 24px;background:var(--cream);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font:14px system-ui,sans-serif;}
 .language-switch a {color:var(--ink);padding:7px 11px;border:1px solid var(--line);border-radius:20px;text-decoration:none;}
 .language-switch a[aria-current] {background:var(--ink);color:var(--cream);}
+
+/* Menu déroulant créé dynamiquement par script.js sur toutes les pages. */
 .language-switch-header {position:relative;z-index:25;display:block;flex:0 0 auto;margin:0 auto 0 clamp(6px,1vw,12px);padding:0;border:0;background:transparent;font:inherit;}
 .theme-toggle {margin-right:clamp(6px,1vw,12px);}
 .language-switch-toggle {padding:8px 11px;border:1px solid var(--ink);border-radius:20px;background:transparent;color:var(--ink);font:inherit;font-size:12px;cursor:pointer;}
 .language-switch-options {position:absolute;top:calc(100% + 8px);left:0;z-index:30;display:grid;min-width:190px;max-height:min(70vh,480px);gap:4px;overflow:auto;padding:10px;border:1px solid var(--line);background:var(--cream);box-shadow:0 12px 32px rgba(23,33,27,.2);}
+/* [hidden] masque complètement les options tant que le menu est fermé. */
 .language-switch-options[hidden] {display:none;}
 .language-switch-options a {display:block;padding:8px 10px;border:0;border-radius:4px;color:var(--ink);text-decoration:none;}
 .language-switch-options a:hover,.language-switch-options a[aria-current] {background:var(--ink);color:var(--cream);}
+
+/* Entre 721 px et 1100 px, la navigation peut passer sur plusieurs lignes. */
 @media (min-width:721px) and (max-width:1100px) {
 .nav{height:auto;min-height:88px;gap:10px;flex-wrap:wrap;padding:12px 0}
 .nav-links{flex-wrap:wrap;justify-content:center}
 }
+
+/* Sur mobile, les titres et les liens deviennent plus petits pour rester lisibles. */
 @media(max-width:720px) {.detail-title h1{font-size:calc(var(--text-scale,1)*clamp(38px,10vw,68px));overflow-wrap:anywhere}.nav-links a{font-size:calc(var(--text-scale,1)*clamp(20px,6vw,36px))}.language-switch-header{margin:0 auto 0 0}.theme-toggle{margin-right:0}.language-switch-toggle{max-width:76px;padding:7px 8px;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.language-switch-options{min-width:min(210px,calc(100vw - 24px))}}

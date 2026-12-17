@@ -1,3 +1,20 @@
+/*
+ * SCRIPT PRINCIPAL DU SITE
+ * ------------------------
+ * Ce fichier ajoute toutes les interactions JavaScript aux pages HTML.
+ * Il ne change pas directement le texte visible : il modifie les éléments
+ * déjà présents dans le DOM (le DOM représente la structure de la page).
+ *
+ * Les principales fonctionnalités sont :
+ * 1. mémoriser le déverrouillage des étapes ;
+ * 2. créer et contrôler le menu de langue ;
+ * 3. gérer le menu mobile, le thème et la taille du texte ;
+ * 4. faire tourner la roue interactive ;
+ * 5. charger la vidéo YouTube et détecter sa fin.
+ */
+
+// Clés utilisées par localStorage : elles permettent de garder un réglage après
+// un rechargement ou une fermeture du navigateur.
 // Le visionnage terminé est mémorisé pour conserver l’accès entre les pages.
 const sectionUnlockKey = "5n-sections-unlocked";
 const sectionUnlockMethodKey = "5n-sections-unlock-method";
@@ -7,6 +24,8 @@ const popupDismissedAtKey = "5n-unlock-popup-dismissed-at";
 const popupIntervalMs = 10_000;
 let sectionsUnlocked = localStorage.getItem(sectionUnlockKey) === "true";
 let wheelUnlockChosen = !sectionsUnlocked && localStorage.getItem(wheelUnlockChoiceKey) === "true";
+// Sélectionne la barre de navigation. Le point d'interrogation après mainNav
+// évite une erreur si cette page ne contient pas de navigation.
 const mainNav = document.querySelector(".nav");
 const brandLink = mainNav?.querySelector(".brand");
 if (brandLink) {

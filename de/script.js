@@ -85,7 +85,7 @@ if (mainNav) {
     <h2 id="section-gate-title">Schalten Sie die fünf Schritte frei</h2>
     <p>Sehen Sie das Video am Seitenende bis zum Schluss an, um die Abschnitte freizuschalten.</p>
     <a class="section-gate-watch" href="index.html#video">Video ansehen</a>
-    <a class="section-gate-wheel" href="index.html#accueil">Nein, ich möchte lieber mein Rad drehen</a>
+    <a class="section-gate-wheel" href="index.html#accueil">Ich unterstütze kleine Creator nicht</a>
   `;
   const switcher = document.querySelector(".language-switch");
   const brand = mainNav.querySelector(".brand");

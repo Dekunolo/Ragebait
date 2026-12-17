@@ -85,7 +85,7 @@ if (mainNav) {
     <h2 id="section-gate-title">Malŝlosu la kvin paŝojn</h2>
     <p>Spektu la filmeton ĉe la malsupro de la paĝo ĝis la fino por malŝlosi la sekciojn.</p>
     <a class="section-gate-watch" href="index.html#video">Spekti la filmeton</a>
-    <a class="section-gate-wheel" href="index.html#accueil">Ne, mi preferas turni mian radon</a>
+    <a class="section-gate-wheel" href="index.html#accueil">Mi ne subtenas la malgrandajn kreintojn</a>
   `;
   const switcher = document.querySelector(".language-switch");
   const brand = mainNav.querySelector(".brand");

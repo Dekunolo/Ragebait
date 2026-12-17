@@ -85,7 +85,7 @@ if (mainNav) {
     <h2 id="section-gate-title">Unlock the five steps</h2>
     <p>Watch the video at the bottom of the page to the end to unlock the sections.</p>
     <a class="section-gate-watch" href="index.html#video">Watch the video</a>
-    <a class="section-gate-wheel" href="index.html#accueil">No, I prefer to turn my wheel</a>
+    <a class="section-gate-wheel" href="index.html#accueil">I don't support small creators</a>
   `;
   const switcher = document.querySelector(".language-switch");
   const brand = mainNav.querySelector(".brand");

@@ -897,11 +897,19 @@ footer p {
 .detail-hero {
   min-height: 530px;
   display: grid;
-  grid-template-columns: 170px 1fr 0.7fr;
+  grid-template-columns: 170px minmax(0, 1fr) minmax(180px, 0.7fr) 150px;
   gap: 40px;
   align-items: center;
   padding: 80px max(24px, calc((100vw - 1180px) / 2));
   background: var(--cream);
+}
+
+.detail-illustration {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  grid-column: 4;
 }
 
 .detail-number {
@@ -1011,6 +1019,13 @@ footer p {
   line-height: 1.7;
 }
 
+.detail-content-illustration {
+  display: block;
+  width: min(220px, calc(100% - 48px));
+  height: auto;
+  margin: 36px max(24px, calc((100vw - 1180px) / 2)) 48px auto;
+}
+
 /* Navigation entre l’étape précédente et la suivante */
 .detail-nav {
   display: grid;
@@ -1068,7 +1083,11 @@ footer p {
     grid-column: 2 / 4;
   }
   .detail-hero {
-    grid-template-columns: 80px 1fr 0.8fr;
+    grid-template-columns: 80px minmax(0, 1fr) minmax(150px, 0.8fr) 110px;
+    gap: 24px;
+  }
+  .detail-illustration {
+    max-width: 110px;
   }
   .practice-grid {
     margin: 0 24px;
@@ -1207,6 +1226,11 @@ footer p {
     padding-left: 0;
     border-left: 0;
     font-size: calc(var(--text-scale, 1) * (16px));
+  }
+  .detail-illustration {
+    grid-column: 2;
+    width: 100px;
+    justify-self: end;
   }
   .detail-section {
     grid-template-columns: 50px 1fr;
